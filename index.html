@@ -123,3 +123,110 @@
     ];
 
     const grid = document.getElementById('game-grid');
+const filterBar = document.getElementById('filter-bar');
+const modal = document.getElementById('player-modal');
+const frame = document.getElementById('game-frame');
+const warnModal = document.getElementById('warn-modal');
+let currentCategory = "All";
+let favorites = JSON.parse(localStorage.getItem('nexus_favs') || '[]');
+let pendingExternalUrl = "";
+document.getElementById('game-count').innerText = ${games.length} Games;
+function renderCategories() {
+const uniqueCats = ["All", "Favorites", ...new Set(games.map(g => g.category))];
+filterBar.innerHTML = uniqueCats.map(cat => {
+const isFav = cat === "Favorites";
+const label = isFav ? ❤️ Favorites (${favorites.length}) : cat;
+const activeClass = currentCategory === cat ? 'active' : '';
+const favClass = isFav ? 'fav-tab' : '';
+return <button class="cat-btn ${favClass} ${activeClass}" onclick="setCategory('${cat}')">${label}</button>;
+}).join('');
+}
+function setCategory(cat) {
+currentCategory = cat;
+renderCategories();
+updateView();
+}
+function toggleFav(event, file) {
+event.stopPropagation();
+if (favorites.includes(file)) {
+favorites = favorites.filter(f => f !== file);
+} else {
+favorites.push(file);
+}
+localStorage.setItem('nexus_favs', JSON.stringify(favorites));
+renderCategories();
+updateView();
+}
+function updateView() {
+const q = document.getElementById('search').value.toLowerCase();
+const filtered = games.filter(g => {
+const matchesSearch = g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
+const matchesCat = currentCategory === "All"
+|| (currentCategory === "Favorites" && favorites.includes(g.file))
+|| g.category === currentCategory;
+return matchesSearch && matchesCat;
+});
+if (filtered.length === 0) {
+grid.innerHTML = <div class="empty-msg">${currentCategory === "Favorites" ? "No favorite games yet. Click the ❤️ on any game card to save it here!" : "No games found matching your search."}</div>;
+return;
+}
+grid.innerHTML = filtered.map(g => {
+const isFav = favorites.includes(g.file);
+return `
+<div class="card" onclick="handleGameClick('${g.title.replace(/'/g, "\'")}', '${g.file}', ${g.external})">
+
+
+
+${g.category}
+${g.external ? '↗ New Tab' : ''}
+
+
+${isFav ? '❤️' : '🤍'}
+
+
+${g.title}
+${g.desc}
+▶ PLAY NOW
+
+`;
+}).join('');
+}
+function playRandom() {
+const randomGame = games[Math.floor(Math.random() * games.length)];
+handleGameClick(randomGame.title, randomGame.file, randomGame.external);
+}
+function handleGameClick(title, file, isExternal) {
+const safeUrl = encodeURI(file);
+if (isExternal) {
+document.getElementById('warn-game-name').innerText = title;
+pendingExternalUrl = safeUrl;
+warnModal.style.display = 'flex';
+return;
+}
+document.getElementById('current-title').innerText = title;
+frame.src = safeUrl;
+modal.style.display = 'flex';
+}
+function confirmExternalLaunch() {
+if (pendingExternalUrl) {
+window.open(pendingExternalUrl, '_blank', 'noopener,noreferrer');
+}
+closeWarn();
+}
+function closeWarn() {
+warnModal.style.display = 'none';
+pendingExternalUrl = "";
+}
+function openCurrentInTab() {
+if (frame.src) window.open(frame.src, '_blank', 'noopener,noreferrer');
+}
+function closeGame() {
+modal.style.display = 'none';
+frame.src = '';
+}
+function goFullscreen() {
+if (frame.requestFullscreen) frame.requestFullscreen();
+}
+renderCategories();
+updateView();
+
