@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Arcade - Free Browser Games</title>
+  <style>
+    :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --text: #ffffff; --muted: #8d99ae; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+    header { max-width: 1100px; margin: 0 auto 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; }
+    h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
+    input#search { padding: 12px 18px; border-radius: 25px; border: 1px solid #2b2d42; background: var(--card); color: white; width: 100%; max-width: 300px; outline: none; }
+    input#search:focus { border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0, 245, 212, 0.15); }
+    .tag { font-size: 0.75rem; background: #2b2d42; color: var(--accent); padding: 4px 10px; border-radius: 12px; width: fit-content; margin-bottom: 10px; }
+    .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 15px; }
+    .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; }
+    
+    /* Game Modal Player */
+    #player-modal { display: none; position: fixed; inset: 0; background: rgba(10, 12, 18, 0.95); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
+    .player-bar { width: 100%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .btn { background: #2b2d42; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .btn:hover { background: var(--accent); color: #0f111a; }
+    iframe { width: 100%; max-width: 900px; height: 75vh; border: 2px solid #2b2d42; border-radius: 12px; background: #000; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🕹️ NEXUS ARCADE</h1>
+    <input type="text" id="search" placeholder="Search games..." oninput="filterGames()">
+  </header>
+
+  <div class="grid" id="game-grid"></div>
+
+  <!-- Integrated Game Player -->
+  <div id="player-modal">
+    <div class="player-bar">
+      <h2 id="current-title">Game Title</h2>
+      <div>
+        <button class="btn" onclick="goFullscreen()">⛶ Fullscreen</button>
+        <button class="btn" onclick="closeGame()">✖ Close</button>
+      </div>
+    </div>
+    <iframe id="game-frame" src=""></iframe>
+  </div>
+
+  <script>
+    // ADD YOUR GAMES HERE:
+    const games = [
+      { title: "Neon Snake", category: "Classic", desc: "Eat the glowing orbs and grow without hitting walls.", file: "games/snake.html" },
+      { title: "Block Stack", category: "Puzzle", desc: "Clear lines and survive as speed increases.", file: "games/tetris.html" },
+      { title: "Cyber Pong", category: "Arcade", desc: "Beat the AI in a fast-paced retro paddle duel.", file: "games/pong.html" }
+    ];
+
+    const grid = document.getElementById('game-grid');
+    const modal = document.getElementById('player-modal');
+    const frame = document.getElementById('game-frame');
+
+    function renderGames(list) {
+      grid.innerHTML = list.map(g => `
+        <div class="card" onclick="openGame('${g.title}', '${g.file}')">
+          <div>
+            <span class="tag">${g.category}</span>
+            <h2>${g.title}</h2>
+            <p>${g.desc}</p>
+          </div>
+          <div class="play-btn">▶ PLAY NOW</div>
+        </div>
+      `).join('');
+    }
+
+    function filterGames() {
+      const q = document.getElementById('search').value.toLowerCase();
+      renderGames(games.filter(g => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)));
+    }
+
+    function openGame(title, file) {
+      document.getElementById('current-title').innerText = title;
+      frame.src = file;
+      modal.style.display = 'flex';
+    }
+
+    function closeGame() {
+      modal.style.display = 'none';
+      frame.src = '';
+    }
+
+    function goFullscreen() {
+      if (frame.requestFullscreen) frame.requestFullscreen();
+    }
+
+    renderGames(games);
+  </script>
+</body>
+</html>
