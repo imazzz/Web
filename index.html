@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus Arcade - Free Browser Games</title>
   <style>
-    :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --text: #ffffff; --muted: #8d99ae; }
+    :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --warn: #ffb703; --text: #ffffff; --muted: #8d99ae; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; }
     header { max-width: 1100px; margin: 0 auto 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; }
@@ -15,17 +15,27 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
     .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
     .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0, 245, 212, 0.15); }
-    .tag { font-size: 0.75rem; background: #2b2d42; color: var(--accent); padding: 4px 10px; border-radius: 12px; width: fit-content; margin-bottom: 10px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag { font-size: 0.75rem; background: #2b2d42; color: var(--accent); padding: 4px 10px; border-radius: 12px; }
+    .tag-ext { background: rgba(255, 183, 3, 0.15); color: var(--warn); }
     .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
     .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 15px; }
     .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; }
     
-    /* Game Modal Player */
-    #player-modal { display: none; position: fixed; inset: 0; background: rgba(10, 12, 18, 0.95); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
+    /* Modals */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(10, 12, 18, 0.92); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
     .player-bar { width: 100%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .btn { background: #2b2d42; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .btn { background: #2b2d42; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
     .btn:hover { background: var(--accent); color: #0f111a; }
+    .btn-primary { background: var(--warn); color: #0f111a; }
+    .btn-primary:hover { background: #ffd166; }
     iframe { width: 100%; max-width: 900px; height: 75vh; border: 2px solid #2b2d42; border-radius: 12px; background: #000; }
+
+    /* Warning Box */
+    .warn-box { background: var(--card); border: 2px solid var(--warn); border-radius: 16px; padding: 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    .warn-box h3 { color: var(--warn); font-size: 1.4rem; margin-bottom: 12px; }
+    .warn-box p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
+    .warn-actions { display: flex; gap: 12px; justify-content: center; }
   </style>
 </head>
 <body>
@@ -38,10 +48,11 @@
   <div class="grid" id="game-grid"></div>
 
   <!-- Integrated Game Player -->
-  <div id="player-modal">
+  <div id="player-modal" class="modal">
     <div class="player-bar">
       <h2 id="current-title">Game Title</h2>
       <div>
+        <button class="btn" onclick="openCurrentInTab()">↗ New Tab</button>
         <button class="btn" onclick="goFullscreen()">⛶ Fullscreen</button>
         <button class="btn" onclick="closeGame()">✖ Close</button>
       </div>
@@ -49,33 +60,50 @@
     <iframe id="game-frame" src=""></iframe>
   </div>
 
+  <!-- External Tab Warning Modal -->
+  <div id="warn-modal" class="modal">
+    <div class="warn-box">
+      <h3>⚠️ External Tab Notice</h3>
+      <p><strong id="warn-game-name" style="color:white;">This game</strong> requires full browser resources and will open in a <strong>new tab</strong> to run smoothly.</p>
+      <div class="warn-actions">
+        <button class="btn" onclick="closeWarn()">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmExternalLaunch()">🚀 Open Game</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const games = [
-      { title: "1v1.LOL", category: "Shooter", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html" },
-      { title: "Among Us", category: "Strategy", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html" },
-      { title: "Five Nights at Epstein's", category: "Horror", desc: "Survive the night shift watching security cameras.", file: "FNE.html" },
-      { title: "Funny Shooter", category: "Shooter", desc: "Blast waves of wacky enemies with an arsenal of crazy weapons.", file: "Funny Shooter.html" },
-      { title: "Granny Original", category: "Horror", desc: "Escape the creepy house quietly before Granny hears you.", file: "Granny Original.html" },
-      { title: "Survival Race", category: "Driving", desc: "Race, drift, and survive chaotic stunt tracks against rivals.", file: "SR.html" },
-      { title: "Shell Shockers", category: "Shooter", desc: "Multiplayer egg-shooting chaos in competitive 3D arenas.", file: "Shell Shockers.html" },
-      { title: "Snow Rider 3D", category: "Sports", desc: "Ride your sled down snowy mountains and avoid trees and rocks.", file: "Snow_Rider_3D.html" },
-      { title: "Subway Surfers", category: "Arcade", desc: "Dash through train tracks, dodge trains, and collect coins.", file: "Subway Surfers.html" },
-      { title: "Time Shooter", category: "Shooter", desc: "Time moves only when you move in this tactical action shooter.", file: "Time Shooter.html" },
-      { title: "Mystery Game", category: "Arcade", desc: "Click to launch and discover this hidden arcade title.", file: "cg-9n0jhhn6mb9n.html" },
-      { title: "Eaglercraft 1.8.8", category: "Sandbox", desc: "Classic block-building and survival crafting right in your browser.", file: "clEaglercraftX188(u29) (1).html" },
-      { title: "Car King Arena", category: "Driving", desc: "Drift, smash, and outdrive rivals in intense car battles.", file: "clcarkingarena.html" },
-      { title: "Call of Duty: Black Ops", category: "Shooter", desc: "Tactical military first-person shooter action.", file: "clcodblackopp.html" }
+      { title: "1v1.LOL", category: "Shooter", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
+      { title: "Among Us", category: "Strategy", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
+      { title: "Five Nights at Epstein's", category: "Horror", desc: "Survive the night shift watching security cameras.", file: "FNE.html", external: true },
+      { title: "Funny Shooter", category: "Shooter", desc: "Blast waves of wacky enemies with an arsenal of crazy weapons.", file: "Funny Shooter.html", external: false },
+      { title: "Granny Original", category: "Horror", desc: "Escape the creepy house quietly before Granny hears you.", file: "Granny Original.html", external: true },
+      { title: "Survival Race", category: "Driving", desc: "Race, drift, and survive chaotic stunt tracks against rivals.", file: "SR.html", external: false },
+      { title: "Shell Shockers", category: "Shooter", desc: "Multiplayer egg-shooting chaos in competitive 3D arenas.", file: "Shell Shockers.html", external: false },
+      { title: "Snow Rider 3D", category: "Sports", desc: "Ride your sled down snowy mountains and avoid trees and rocks.", file: "Snow_Rider_3D.html", external: false },
+      { title: "Subway Surfers", category: "Arcade", desc: "Dash through train tracks, dodge trains, and collect coins.", file: "Subway Surfers.html", external: true },
+      { title: "Time Shooter", category: "Shooter", desc: "Time moves only when you move in this tactical action shooter.", file: "Time Shooter.html", external: false },
+      { title: "Mystery Game", category: "Arcade", desc: "Click to launch and discover this hidden arcade title.", file: "cg-9n0jhhn6mb9n.html", external: true },
+      { title: "Eaglercraft 1.8.8", category: "Sandbox", desc: "Classic block-building and survival crafting right in your browser.", file: "clEaglercraftX188(u29) (1).html", external: false },
+      { title: "Car King Arena", category: "Driving", desc: "Drift, smash, and outdrive rivals in intense car battles.", file: "clcarkingarena.html", external: false },
+      { title: "Call of Duty: Black Ops", category: "Shooter", desc: "Tactical military first-person shooter action.", file: "clcodblackopp.html", external: false }
     ];
 
     const grid = document.getElementById('game-grid');
     const modal = document.getElementById('player-modal');
     const frame = document.getElementById('game-frame');
+    const warnModal = document.getElementById('warn-modal');
+    let pendingExternalUrl = "";
 
     function renderGames(list) {
       grid.innerHTML = list.map(g => `
-        <div class="card" onclick="openGame('${g.title}', '${g.file}')">
+        <div class="card" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">
           <div>
-            <span class="tag">${g.category}</span>
+            <div class="tags">
+              <span class="tag">${g.category}</span>
+              ${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}
+            </div>
             <h2>${g.title}</h2>
             <p>${g.desc}</p>
           </div>
@@ -89,10 +117,33 @@
       renderGames(games.filter(g => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)));
     }
 
-    function openGame(title, file) {
+    function handleGameClick(title, file, isExternal) {
+      const safeUrl = encodeURI(file);
+      if (isExternal) {
+        document.getElementById('warn-game-name').innerText = title;
+        pendingExternalUrl = safeUrl;
+        warnModal.style.display = 'flex';
+        return;
+      }
       document.getElementById('current-title').innerText = title;
-      frame.src = file;
+      frame.src = safeUrl;
       modal.style.display = 'flex';
+    }
+
+    function confirmExternalLaunch() {
+      if (pendingExternalUrl) {
+        window.open(pendingExternalUrl, '_blank', 'noopener,noreferrer');
+      }
+      closeWarn();
+    }
+
+    function closeWarn() {
+      warnModal.style.display = 'none';
+      pendingExternalUrl = "";
+    }
+
+    function openCurrentInTab() {
+      if (frame.src) window.open(frame.src, '_blank', 'noopener,noreferrer');
     }
 
     function closeGame() {
