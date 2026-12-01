@@ -5,33 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus Arcade - Free Browser Games</title>
   <style>
-    :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --warn: #ffb703; --text: #ffffff; --muted: #8d99ae; }
+    :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --warn: #ffb703; --fav: #ff4d6d; --text: #ffffff; --muted: #8d99ae; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; }
-    header { max-width: 1100px; margin: 0 auto 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; }
+    
+    header { max-width: 1150px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
-    input#search { padding: 12px 18px; border-radius: 25px; border: 1px solid #2b2d42; background: var(--card); color: white; width: 100%; max-width: 300px; outline: none; }
+    .count-badge { background: #2b2d42; color: var(--accent); font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+    
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; max-width: 480px; justify-content: flex-end; }
+    input#search { padding: 11px 18px; border-radius: 25px; border: 1px solid #2b2d42; background: var(--card); color: white; flex: 1; min-width: 180px; outline: none; }
     input#search:focus { border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
-    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .random-btn { background: linear-gradient(135deg, #00f5d4, #00bbf9); color: #0f111a; border: none; padding: 11px 18px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+    .random-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0, 245, 212, 0.3); }
+
+    .filter-bar { max-width: 1150px; margin: 0 auto 25px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-btn { background: var(--card); color: var(--muted); border: 1px solid #2b2d42; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+    .cat-btn:hover { border-color: var(--accent); color: white; }
+    .cat-btn.active { background: var(--accent); color: #0f111a; border-color: var(--accent); }
+    .cat-btn.fav-tab.active { background: var(--fav); color: white; border-color: var(--fav); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 20px; max-width: 1150px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
     .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0, 245, 212, 0.15); }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .tag { font-size: 0.75rem; background: #2b2d42; color: var(--accent); padding: 4px 10px; border-radius: 12px; }
     .tag-ext { background: rgba(255, 183, 3, 0.15); color: var(--warn); }
+    
+    .fav-btn { background: #2b2d42; border: none; color: #8d99ae; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; flex-shrink: 0; }
+    .fav-btn:hover { transform: scale(1.15); background: #3a3d56; }
+    .fav-btn.is-fav { color: var(--fav); background: rgba(255, 77, 109, 0.15); }
+
     .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 15px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 15px; line-height: 1.4; }
     .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; }
     
-    /* Modals */
+    .empty-msg { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 20px; font-size: 1.1rem; }
+
     .modal { display: none; position: fixed; inset: 0; background: rgba(10, 12, 18, 0.92); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
-    .player-bar { width: 100%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .btn { background: #2b2d42; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+    .player-bar { width: 100%; max-width: 950px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+    .btn { background: #2b2d42; color: white; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
     .btn:hover { background: var(--accent); color: #0f111a; }
     .btn-primary { background: var(--warn); color: #0f111a; }
     .btn-primary:hover { background: #ffd166; }
-    iframe { width: 100%; max-width: 900px; height: 75vh; border: 2px solid #2b2d42; border-radius: 12px; background: #000; }
+    iframe { width: 100%; max-width: 950px; height: 78vh; border: 2px solid #2b2d42; border-radius: 12px; background: #000; }
 
-    /* Warning Box */
     .warn-box { background: var(--card); border: 2px solid var(--warn); border-radius: 16px; padding: 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
     .warn-box h3 { color: var(--warn); font-size: 1.4rem; margin-bottom: 12px; }
     .warn-box p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
@@ -41,13 +62,20 @@
 <body>
 
   <header>
-    <h1>🕹️ NEXUS ARCADE</h1>
-    <input type="text" id="search" placeholder="Search games..." oninput="filterGames()">
+    <div class="brand">
+      <h1>🕹️ NEXUS ARCADE</h1>
+      <span class="count-badge" id="game-count">0 Games</span>
+    </div>
+    <div class="top-actions">
+      <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
+      <button class="random-btn" onclick="playRandom()">🎲 Random Game</button>
+    </div>
   </header>
+
+  <div class="filter-bar" id="filter-bar"></div>
 
   <div class="grid" id="game-grid"></div>
 
-  <!-- Integrated Game Player -->
   <div id="player-modal" class="modal">
     <div class="player-bar">
       <h2 id="current-title">Game Title</h2>
@@ -60,7 +88,6 @@
     <iframe id="game-frame" src=""></iframe>
   </div>
 
-  <!-- External Tab Warning Modal -->
   <div id="warn-modal" class="modal">
     <div class="warn-box">
       <h3>⚠️ External Tab Notice</h3>
@@ -73,96 +100,26 @@
   </div>
 
   <script>
-       const games = [
+    const games = [
       { title: "1v1.LOL", category: "Shooter", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
       { title: "Among Us", category: "Strategy", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
       { title: "Five Nights at Epstein's", category: "Horror", desc: "Survive the night shift watching security cameras.", file: "FNE.html", external: true },
       { title: "Funny Shooter", category: "Shooter", desc: "Blast waves of wacky enemies with an arsenal of crazy weapons.", file: "Funny Shooter.html", external: false },
-      { title: "Survival Race", category: "Driving", desc: "Race, drift, and survive chaotic stunt tracks against rivals.", file: "SR.html", external: false },      { title: "Snow Rider 3D", category: "Sports", desc: "Ride your sled down snowy mountains and avoid trees and rocks.", file: "Snow_Rider_3D.html", external: false },
+      { title: "Survival Race", category: "Driving", desc: "Race, drift, and survive chaotic stunt tracks against rivals.", file: "SR.html", external: false },
+      { title: "Snow Rider 3D", category: "Sports", desc: "Ride your sled down snowy mountains and avoid trees and rocks.", file: "Snow_Rider_3D.html", external: false },
       { title: "Time Shooter", category: "Shooter", desc: "Time moves only when you move in this tactical action shooter.", file: "Time Shooter.html", external: false },
       { title: "Eaglercraft 1.8.8", category: "Sandbox", desc: "Classic block-building and survival crafting right in your browser.", file: "clEaglercraftX188(u29) (1).html", external: false },
       { title: "Car King Arena", category: "Driving", desc: "Drift, smash, and outdrive rivals in intense car battles.", file: "clcarkingarena.html", external: false },
-         // HENRY STICKMIN COLLECTION (Nombres exactos de tu captura)
       { title: "Breaking the Bank", category: "Adventure", desc: "Help Henry infiltrate a heavily guarded desert bank vault.", file: "clstickminbreakingbank.html", external: false },
       { title: "Escaping the Prison", category: "Adventure", desc: "Choose the right tools to break Henry out of jail.", file: "clstickminescapingprison.html", external: false },
       { title: "Stealing the Diamond", category: "Adventure", desc: "Sneak into the museum and heist the giant Tunisian Diamond.", file: "clstickmanstealingdiamond.html", external: false },
       { title: "Infiltrating the Airship", category: "Adventure", desc: "Team up with the government to take down the Toppat Clan airship.", file: "clstickminairship.html", external: false },
-      { title: "Fleeing the Complex", category: "Adventure", desc: "Escape from The Wall, a high-security frozen prison.", file: "clstickminfleecomplex.html", external: false }
-         // NEWLY ADDED FROM REPO
+      { title: "Fleeing the Complex", category: "Adventure", desc: "Escape from The Wall, a high-security frozen prison.", file: "clstickminfleecomplex.html", external: false },
       { title: "PolyTrack", category: "Driving", desc: "High-speed low-poly track racing with loops, jumps, and time trials.", file: "clpolytrackbutnotflagged.html", external: false },
       { title: "Learn to Fly 2", category: "Arcade", desc: "Launch your penguin off ramps and upgrade gliders to smash icebergs.", file: "cllearntofly2.html", external: false },
       { title: "Learn to Fly 3", category: "Arcade", desc: "Build custom spacecrafts and launch your penguin all the way to space.", file: "cllearntofly3.html", external: false },
       { title: "Learn to Fly Idle", category: "Arcade", desc: "Upgrade cannons and automate destruction in this addictive idle spin-off.", file: "cllearntoflyidle.html", external: false },
       { title: "Pink Bike", category: "Sports", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "clpinkbike.html", external: false }
-      ];
-
+    ];
 
     const grid = document.getElementById('game-grid');
-    const modal = document.getElementById('player-modal');
-    const frame = document.getElementById('game-frame');
-    const warnModal = document.getElementById('warn-modal');
-    let pendingExternalUrl = "";
-
-    function renderGames(list) {
-      grid.innerHTML = list.map(g => `
-        <div class="card" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">
-          <div>
-            <div class="tags">
-              <span class="tag">${g.category}</span>
-              ${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}
-            </div>
-            <h2>${g.title}</h2>
-            <p>${g.desc}</p>
-          </div>
-          <div class="play-btn">▶ PLAY NOW</div>
-        </div>
-      `).join('');
-    }
-
-    function filterGames() {
-      const q = document.getElementById('search').value.toLowerCase();
-      renderGames(games.filter(g => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)));
-    }
-
-    function handleGameClick(title, file, isExternal) {
-      const safeUrl = encodeURI(file);
-      if (isExternal) {
-        document.getElementById('warn-game-name').innerText = title;
-        pendingExternalUrl = safeUrl;
-        warnModal.style.display = 'flex';
-        return;
-      }
-      document.getElementById('current-title').innerText = title;
-      frame.src = safeUrl;
-      modal.style.display = 'flex';
-    }
-
-    function confirmExternalLaunch() {
-      if (pendingExternalUrl) {
-        window.open(pendingExternalUrl, '_blank', 'noopener,noreferrer');
-      }
-      closeWarn();
-    }
-
-    function closeWarn() {
-      warnModal.style.display = 'none';
-      pendingExternalUrl = "";
-    }
-
-    function openCurrentInTab() {
-      if (frame.src) window.open(frame.src, '_blank', 'noopener,noreferrer');
-    }
-
-    function closeGame() {
-      modal.style.display = 'none';
-      frame.src = '';
-    }
-
-    function goFullscreen() {
-      if (frame.requestFullscreen) frame.requestFullscreen();
-    }
-
-    renderGames(games);
-  </script>
-</body>
-</html>
