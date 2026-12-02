@@ -9,72 +9,45 @@
     :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --accent-glow: rgba(0, 245, 212, 0.2); --warn: #ffb703; --fav: #ff4d6d; --text: #ffffff; --muted: #8d99ae; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; transition: background 0.3s; }
-    
-    /* Header & Controls */
     header { max-width: 1150px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; transition: color 0.3s; }
+    h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
     .count-badge { background: #2b2d42; color: var(--accent); font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
-    
     .top-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     input#search { padding: 10px 16px; border-radius: 25px; border: 1px solid #2b2d42; background: var(--card); color: white; width: 210px; outline: none; }
     input#search:focus { border-color: var(--accent); }
-    
-    .random-btn { background: var(--accent); color: #0f111a; border: none; padding: 10px 16px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+    .random-btn { background: var(--accent); color: #0f111a; border: none; padding: 10px 16px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.2s; }
     .random-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px var(--accent-glow); }
-
-    /* Theme Switcher */
-    .theme-dots { display: flex; gap: 6px; background: var(--card); padding: 6px 10px; border-radius: 20px; border: 1px solid #2b2d42; }
-    .dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
-    .dot:hover { transform: scale(1.2); }
-    .dot.active { border-color: white; transform: scale(1.15); }
-
-    /* Recently Played Bar */
     #recent-section { max-width: 1150px; margin: 0 auto 22px; display: none; background: rgba(26, 29, 45, 0.6); border: 1px solid #2b2d42; border-radius: 14px; padding: 12px 16px; }
     .recent-header { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .clear-recent { background: none; border: none; color: var(--muted); font-size: 0.75rem; cursor: pointer; text-decoration: underline; }
-    .clear-recent:hover { color: white; }
     .recent-list { display: flex; gap: 10px; flex-wrap: wrap; }
-    .recent-chip { background: #2b2d42; color: white; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; border: 1px solid transparent; }
-    .recent-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    /* Category Filter Bar */
+    .recent-chip { background: #2b2d42; color: white; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; border: 1px solid transparent; }
+    .recent-chip:hover { border-color: var(--accent); color: var(--accent); }
     .filter-bar { max-width: 1150px; margin: 0 auto 25px; display: flex; gap: 8px; flex-wrap: wrap; }
     .cat-btn { background: var(--card); color: var(--muted); border: 1px solid #2b2d42; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
     .cat-btn:hover { border-color: var(--accent); color: white; }
     .cat-btn.active { background: var(--accent); color: #0f111a; border-color: var(--accent); }
     .cat-btn.fav-tab.active { background: var(--fav); color: white; border-color: var(--fav); }
-
-    /* Game Grid & Cards */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 20px; max-width: 1150px; margin: 0 auto; }
-    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
     .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px var(--accent-glow); }
-    
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .tag { font-size: 0.75rem; background: #2b2d42; color: var(--accent); padding: 4px 10px; border-radius: 12px; }
     .tag-ext { background: rgba(255, 183, 3, 0.15); color: var(--warn); }
-    
-    .fav-btn { background: #2b2d42; border: none; color: #8d99ae; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; flex-shrink: 0; }
-    .fav-btn:hover { transform: scale(1.15); background: #3a3d56; }
+    .fav-btn { background: #2b2d42; border: none; color: #8d99ae; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .fav-btn.is-fav { color: var(--fav); background: rgba(255, 77, 109, 0.15); }
-
     .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
     .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 15px; line-height: 1.4; }
-    .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; transition: background 0.3s; }
-    
+    .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; }
     .empty-msg { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 20px; font-size: 1.1rem; }
-
-    /* Modals */
     .modal { display: none; position: fixed; inset: 0; background: rgba(10, 12, 18, 0.92); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
     .player-bar { width: 100%; max-width: 950px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
     .btn { background: #2b2d42; color: white; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
     .btn:hover { background: var(--accent); color: #0f111a; }
     .btn-primary { background: var(--warn); color: #0f111a; }
-    .btn-primary:hover { background: #ffd166; }
     iframe { width: 100%; max-width: 950px; height: 78vh; border: 2px solid #2b2d42; border-radius: 12px; background: #000; }
-
-    /* Warning Box */
     .warn-box { background: var(--card); border: 2px solid var(--warn); border-radius: 16px; padding: 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
     .warn-box h3 { color: var(--warn); font-size: 1.4rem; margin-bottom: 12px; }
     .warn-box p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
@@ -82,7 +55,6 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="brand">
       <h1>🕹️ NEXUS ARCADE</h1>
@@ -91,7 +63,7 @@
     <div class="top-actions">
       <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
       <button class="random-btn" onclick="playRandom()">🎲 Random</button>
-      <button class="btn" onclick="openSettings()" title="Settings">⚙️ Settings</button>
+      <button class="btn" onclick="openSettings()">⚙️ Settings</button>
     </div>
   </header>
 
@@ -104,7 +76,6 @@
   </div>
 
   <div class="filter-bar" id="filter-bar"></div>
-
   <div class="grid" id="game-grid"></div>
 
   <div id="player-modal" class="modal">
@@ -136,7 +107,6 @@
         <h3 style="color: var(--accent); margin:0;">⚙️ Platform Settings</h3>
         <button class="btn" style="padding:5px 10px;" onclick="closeSettings()">✖</button>
       </div>
-      
       <p style="margin-bottom:8px; color:white; font-weight:bold;">🎨 Theme Accent Color</p>
       <div style="display:flex; gap:10px; margin-bottom:20px;">
         <button class="btn" style="background:#00f5d4; color:#0f111a;" onclick="setTheme('#00f5d4', 'rgba(0, 245, 212, 0.2)')">Cyan</button>
@@ -144,14 +114,12 @@
         <button class="btn" style="background:#a855f7; color:white;" onclick="setTheme('#a855f7', 'rgba(168, 85, 247, 0.2)')">Purple</button>
         <button class="btn" style="background:#38b000; color:white;" onclick="setTheme('#38b000', 'rgba(56, 176, 0, 0.2)')">Matrix</button>
       </div>
-
       <p style="margin-bottom:8px; color:white; font-weight:bold;">🕵️ Tab Cloak (Disguise Tab)</p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
         <button class="btn" onclick="cloakTab('Nexus Arcade - Free Browser Games', '🕹️')">Default</button>
         <button class="btn" onclick="cloakTab('My Drive - Google Drive', '📁')">Google Drive</button>
         <button class="btn" onclick="cloakTab('Home - Classroom', '📚')">Classroom</button>
       </div>
-
       <p style="margin-bottom:8px; color:white; font-weight:bold;">🗑️ Storage Data</p>
       <div style="display:flex; gap:8px;">
         <button class="btn" onclick="clearRecent(); alert('History cleared!')">Clear History</button>
@@ -159,8 +127,7 @@
       </div>
     </div>
   </div>
-
-      <script>
+  <script>
     const games = [
       { title: "1v1.LOL", category: "Shooter", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
       { title: "Among Us", category: "Strategy", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
@@ -188,7 +155,6 @@
     const modal = document.getElementById('player-modal');
     const frame = document.getElementById('game-frame');
     const warnModal = document.getElementById('warn-modal');
-    
     let currentCategory = "All";
     let favorites = JSON.parse(localStorage.getItem('nexus_favs') || '[]');
     let recentFiles = JSON.parse(localStorage.getItem('nexus_recent') || '[]');
@@ -196,19 +162,14 @@
 
     document.getElementById('game-count').innerText = `${games.length} Games`;
 
-    function setTheme(color, glow, dotEl) {
+    function setTheme(color, glow) {
       document.documentElement.style.setProperty('--accent', color);
       document.documentElement.style.setProperty('--accent-glow', glow);
-      document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
-      if (dotEl) dotEl.classList.add('active');
       localStorage.setItem('nexus_theme', JSON.stringify({ color, glow }));
     }
 
     const savedTheme = JSON.parse(localStorage.getItem('nexus_theme') || 'null');
-    if (savedTheme) {
-      document.documentElement.style.setProperty('--accent', savedTheme.color);
-      document.documentElement.style.setProperty('--accent-glow', savedTheme.glow);
-    }
+    if (savedTheme) setTheme(savedTheme.color, savedTheme.glow);
 
     function addRecent(file) {
       recentFiles = [file, ...recentFiles.filter(f => f !== file)].slice(0, 4);
@@ -226,17 +187,9 @@
       const section = document.getElementById('recent-section');
       const list = document.getElementById('recent-list');
       const recentGames = recentFiles.map(f => games.find(g => g.file === f)).filter(Boolean);
-      
-      if (recentGames.length === 0) {
-        section.style.display = 'none';
-        return;
-      }
+      if (recentGames.length === 0) { section.style.display = 'none'; return; }
       section.style.display = 'block';
-      list.innerHTML = recentGames.map(g => `
-        <div class="recent-chip" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">
-          ▶ ${g.title}
-        </div>
-      `).join('');
+      list.innerHTML = recentGames.map(g => `<div class="recent-chip" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">▶ ${g.title}</div>`).join('');
     }
 
     function renderCategories() {
@@ -244,25 +197,15 @@
       filterBar.innerHTML = uniqueCats.map(cat => {
         const isFav = cat === "Favorites";
         const label = isFav ? `❤️ Favorites (${favorites.length})` : cat;
-        const activeClass = currentCategory === cat ? 'active' : '';
-        const favClass = isFav ? 'fav-tab' : '';
-        return `<button class="cat-btn ${favClass} ${activeClass}" onclick="setCategory('${cat}')">${label}</button>`;
+        return `<button class="cat-btn ${isFav ? 'fav-tab' : ''} ${currentCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${label}</button>`;
       }).join('');
     }
 
-    function setCategory(cat) {
-      currentCategory = cat;
-      renderCategories();
-      updateView();
-    }
+    function setCategory(cat) { currentCategory = cat; renderCategories(); updateView(); }
 
     function toggleFav(event, file) {
       event.stopPropagation();
-      if (favorites.includes(file)) {
-        favorites = favorites.filter(f => f !== file);
-      } else {
-        favorites.push(file);
-      }
+      favorites = favorites.includes(file) ? favorites.filter(f => f !== file) : [...favorites, file];
       localStorage.setItem('nexus_favs', JSON.stringify(favorites));
       renderCategories();
       updateView();
@@ -272,37 +215,27 @@
       const q = document.getElementById('search').value.toLowerCase();
       const filtered = games.filter(g => {
         const matchesSearch = g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
-        const matchesCat = currentCategory === "All" 
-          || (currentCategory === "Favorites" && favorites.includes(g.file))
-          || g.category === currentCategory;
+        const matchesCat = currentCategory === "All" || (currentCategory === "Favorites" && favorites.includes(g.file)) || g.category === currentCategory;
         return matchesSearch && matchesCat;
       });
-
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="empty-msg">${currentCategory === "Favorites" ? "No favorite games yet. Click the ❤️ on any game card to save it here!" : "No games found matching your search."}</div>`;
         return;
       }
-
       grid.innerHTML = filtered.map(g => {
         const isFav = favorites.includes(g.file);
         return `
           <div class="card" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">
             <div>
               <div class="card-top">
-                <div class="tags">
-                  <span class="tag">${g.category}</span>
-                  ${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}
-                </div>
-                <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav(event, '${g.file}')" title="Add to Favorites">
-                  ${isFav ? '❤️' : '🤍'}
-                </button>
+                <div class="tags"><span class="tag">${g.category}</span>${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}</div>
+                <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav(event, '${g.file}')">${isFav ? '❤️' : '🤍'}</button>
               </div>
               <h2>${g.title}</h2>
               <p>${g.desc}</p>
             </div>
             <div class="play-btn">▶ PLAY NOW</div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
@@ -325,47 +258,22 @@
       modal.style.display = 'flex';
     }
 
-    function confirmExternalLaunch() {
-      if (pendingExternalUrl) {
-        window.open(pendingExternalUrl, '_blank', 'noopener,noreferrer');
-      }
-      closeWarn();
-    }
-
-    function closeWarn() {
-      warnModal.style.display = 'none';
-      pendingExternalUrl = "";
-    }
-
-    function openCurrentInTab() {
-      if (frame.src) window.open(frame.src, '_blank', 'noopener,noreferrer');
-    }
-
-    function closeGame() {
-      modal.style.display = 'none';
-      frame.src = '';
-    }
-
-    function goFullscreen() {
-      if (frame.requestFullscreen) frame.requestFullscreen();
-    }
-
-    function openSettings() {
-      document.getElementById('settings-modal').style.display = 'flex';
-    }
-
-    function closeSettings() {
-      document.getElementById('settings-modal').style.display = 'none';
-    }
-
+    function confirmExternalLaunch() { if (pendingExternalUrl) window.open(pendingExternalUrl, '_blank', 'noopener,noreferrer'); closeWarn(); }
+    function closeWarn() { warnModal.style.display = 'none'; pendingExternalUrl = ""; }
+    function openCurrentInTab() { if (frame.src) window.open(frame.src, '_blank', 'noopener,noreferrer'); }
+    function closeGame() { modal.style.display = 'none'; frame.src = ''; }
+    function goFullscreen() { if (frame.requestFullscreen) frame.requestFullscreen(); }
+    function openSettings() { document.getElementById('settings-modal').style.display = 'flex'; }
+    function closeSettings() { document.getElementById('settings-modal').style.display = 'none'; }
     function cloakTab(title, emoji) {
       document.title = title;
       const link = document.querySelector("link[rel*='icon']");
-      if (link) {
-Use code with caution.
-link.href = data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>;
-}
-}
-renderRecent();
-renderCategories();
-updateView();
+      if (link) link.href = `data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>`;
+    }
+
+    renderRecent();
+    renderCategories();
+    updateView();
+  </script>
+</body>
+</html>
