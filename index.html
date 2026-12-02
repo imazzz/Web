@@ -29,18 +29,25 @@
     .cat-btn:hover { border-color: var(--accent); color: white; }
     .cat-btn.active { background: var(--accent); color: #0f111a; border-color: var(--accent); }
     .cat-btn.fav-tab.active { background: var(--fav); color: white; border-color: var(--fav); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 20px; max-width: 1150px; margin: 0 auto; }
-    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid #2b2d42; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px var(--accent-glow); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tag { font-size: 0.75rem; background: #2b2d42; color: var(--accent); padding: 4px 10px; border-radius: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1150px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid #2b2d42; cursor: pointer; transition: 0.25s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 10px 25px var(--accent-glow); }
+    .card-thumb { height: 135px; width: 100%; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #2b2d42; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .card:hover .card-thumb img { transform: scale(1.08); }
+    .thumb-icon { font-size: 3.6rem; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; z-index: 1; }
+    .card:hover .thumb-icon { transform: scale(1.15) rotate(-4deg); }
+    .thumb-pattern { position: absolute; inset: 0; opacity: 0.15; background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 16px 16px; }
+    .fav-btn { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(15, 17, 26, 0.75); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.is-fav { background: rgba(255, 77, 109, 0.9); border-color: var(--fav); }
+    .card-body { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag { font-size: 0.72rem; background: #2b2d42; color: var(--accent); padding: 3px 9px; border-radius: 12px; font-weight: 600; }
     .tag-ext { background: rgba(255, 183, 3, 0.15); color: var(--warn); }
-    .fav-btn { background: #2b2d42; border: none; color: #8d99ae; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .fav-btn.is-fav { color: var(--fav); background: rgba(255, 77, 109, 0.15); }
-    .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 15px; line-height: 1.4; }
-    .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 6px; }
+    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+    .play-btn { background: var(--accent); color: #0f111a; font-weight: bold; text-align: center; padding: 9px; border-radius: 8px; font-size: 0.9rem; }
     .empty-msg { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 20px; font-size: 1.1rem; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(10, 12, 18, 0.92); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
     .player-bar { width: 100%; max-width: 950px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
@@ -129,28 +136,28 @@
   </div>
   <script>
     const games = [
-      { title: "1v1.LOL", category: "Shooter", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
-      { title: "Among Us", category: "Strategy", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
-      { title: "Five Nights at Epstein's", category: "Horror", desc: "Survive the night shift watching security cameras.", file: "FNE.html", external: true },
-      { title: "Funny Shooter", category: "Shooter", desc: "Blast waves of wacky enemies with an arsenal of crazy weapons.", file: "Funny Shooter.html", external: false },
-      { title: "Survival Race", category: "Driving", desc: "Race, drift, and survive chaotic stunt tracks against rivals.", file: "SR.html", external: false },
-      { title: "Snow Rider 3D", category: "Sports", desc: "Ride your sled down snowy mountains and avoid trees and rocks.", file: "Snow_Rider_3D.html", external: false },
-      { title: "Time Shooter", category: "Shooter", desc: "Time moves only when you move in this tactical action shooter.", file: "Time Shooter.html", external: false },
-      { title: "Eaglercraft 1.8.8", category: "Sandbox", desc: "Classic block-building and survival crafting right in your browser.", file: "clEaglercraftX188(u29) (1).html", external: false },
-      { title: "Breaking the Bank", category: "Adventure", desc: "Help Henry infiltrate a heavily guarded desert bank vault.", file: "clstickminbreakingbank.html", external: false },
-      { title: "Escaping the Prison", category: "Adventure", desc: "Choose the right tools to break Henry out of jail.", file: "clstickminescapingprison.html", external: false },
-      { title: "Stealing the Diamond", category: "Adventure", desc: "Sneak into the museum and heist the giant Tunisian Diamond.", file: "clstickmanstealingdiamond.html", external: false },
-      { title: "Infiltrating the Airship", category: "Adventure", desc: "Team up with the government to take down the Toppat Clan airship.", file: "clstickminairship.html", external: false },
-      { title: "Fleeing the Complex", category: "Adventure", desc: "Escape from The Wall, a high-security frozen prison.", file: "clstickminfleecomplex.html", external: false },
-      { title: "PolyTrack", category: "Driving", desc: "High-speed low-poly track racing with loops, jumps, and time trials.", file: "clpolytrackbutnotflagged.html", external: false },
-      { title: "Learn to Fly 2", category: "Arcade", desc: "Launch your penguin off ramps and upgrade gliders to smash icebergs.", file: "cllearntofly2.html", external: false },
-      { title: "Learn to Fly 3", category: "Arcade", desc: "Build custom spacecrafts and launch your penguin all the way to space.", file: "cllearntofly3.html", external: false },
-      { title: "Learn to Fly Idle", category: "Arcade", desc: "Upgrade cannons and automate destruction in this addictive idle spin-off.", file: "cllearntoflyidle.html", external: false },
-      { title: "Pink Bike", category: "Sports", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "clpinkbike.html", external: false },
-      { title: "Gold Digger FRVR", category: "Arcade", desc: "Dig deep underground, collect valuable gems, and upgrade your mining gear.", file: "clgolddiggerfrvr.html", external: false },
-      { title: "Gold Miner", category: "Classic", desc: "Use your mechanical claw to reel in gold nuggets and treasures before time runs out.", file: "clgoldminer.html", external: false },
-      { title: "Granny 2", category: "Horror", desc: "Escape the locked house quietly before Granny and Grandpa catch you.", file: "clgranny22.html", external: false },
-      { title: "Rocket League", category: "Sports", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", file: "rocket-league.html", external: false }
+      { title: "1v1.LOL", category: "Shooter", icon: "🏗️", bg: "linear-gradient(135deg, #1d4ed8, #06b6d4)", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
+      { title: "Among Us", category: "Strategy", icon: "🚀", bg: "linear-gradient(135deg, #b91c1c, #1e1b4b)", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
+      { title: "Five Nights at Epstein's", category: "Horror", icon: "📹", bg: "linear-gradient(135deg, #18181b, #581c87)", desc: "Survive the night shift watching security cameras.", file: "FNE.html", external: true },
+      { title: "Funny Shooter", category: "Shooter", icon: "🔫", bg: "linear-gradient(135deg, #ea580c, #facc15)", desc: "Blast waves of wacky enemies with an arsenal of crazy weapons.", file: "Funny Shooter.html", external: false },
+      { title: "Survival Race", category: "Driving", icon: "🏎️", bg: "linear-gradient(135deg, #dc2626, #f97316)", desc: "Race, drift, and survive chaotic stunt tracks against rivals.", file: "SR.html", external: false },
+      { title: "Snow Rider 3D", category: "Sports", icon: "🛷", bg: "linear-gradient(135deg, #0284c7, #bae6fd)", desc: "Ride your sled down snowy mountains and avoid trees and rocks.", file: "Snow_Rider_3D.html", external: false },
+      { title: "Time Shooter", category: "Shooter", icon: "⏳", bg: "linear-gradient(135deg, #334155, #ef4444)", desc: "Time moves only when you move in this tactical action shooter.", file: "Time Shooter.html", external: false },
+      { title: "Eaglercraft 1.8.8", category: "Sandbox", icon: "⛏️", bg: "linear-gradient(135deg, #15803d, #713f12)", desc: "Classic block-building and survival crafting right in your browser.", file: "clEaglercraftX188(u29) (1).html", external: false },
+      { title: "Breaking the Bank", category: "Adventure", icon: "💰", bg: "linear-gradient(135deg, #ca8a04, #78350f)", desc: "Help Henry infiltrate a heavily guarded desert bank vault.", file: "clstickminbreakingbank.html", external: false },
+      { title: "Escaping the Prison", category: "Adventure", icon: "⛓️", bg: "linear-gradient(135deg, #475569, #1e293b)", desc: "Choose the right tools to break Henry out of jail.", file: "clstickminescapingprison.html", external: false },
+      { title: "Stealing the Diamond", category: "Adventure", icon: "💎", bg: "linear-gradient(135deg, #0ea5e9, #312e81)", desc: "Sneak into the museum and heist the giant Tunisian Diamond.", file: "clstickmanstealingdiamond.html", external: false },
+      { title: "Infiltrating the Airship", category: "Adventure", icon: "🚁", bg: "linear-gradient(135deg, #991b1b, #450a0a)", desc: "Team up with the government to take down the Toppat Clan airship.", file: "clstickminairship.html", external: false },
+      { title: "Fleeing the Complex", category: "Adventure", icon: "❄️", bg: "linear-gradient(135deg, #0369a1, #0f172a)", desc: "Escape from The Wall, a high-security frozen prison.", file: "clstickminfleecomplex.html", external: false },
+      { title: "PolyTrack", category: "Driving", icon: "🏁", bg: "linear-gradient(135deg, #7c3aed, #ec4899)", desc: "High-speed low-poly track racing with loops, jumps, and time trials.", file: "clpolytrackbutnotflagged.html", external: false },
+      { title: "Learn to Fly 2", category: "Arcade", icon: "🐧", bg: "linear-gradient(135deg, #2563eb, #38bdf8)", desc: "Launch your penguin off ramps and upgrade gliders to smash icebergs.", file: "cllearntofly2.html", external: false },
+      { title: "Learn to Fly 3", category: "Arcade", icon: "🛸", bg: "linear-gradient(135deg, #4f46e5, #090d16)", desc: "Build custom spacecrafts and launch your penguin all the way to space.", file: "cllearntofly3.html", external: false },
+      { title: "Learn to Fly Idle", category: "Arcade", icon: "💣", bg: "linear-gradient(135deg, #0d9488, #115e59)", desc: "Upgrade cannons and automate destruction in this addictive idle spin-off.", file: "cllearntoflyidle.html", external: false },
+      { title: "Pink Bike", category: "Sports", icon: "🚲", bg: "linear-gradient(135deg, #db2777, #831843)", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "clpinkbike.html", external: false },
+      { title: "Gold Digger FRVR", category: "Arcade", icon: "💎", bg: "linear-gradient(135deg, #92400e, #f59e0b)", desc: "Dig deep underground, collect valuable gems, and upgrade your mining gear.", file: "clgolddiggerfrvr.html", external: false },
+      { title: "Gold Miner", category: "Classic", icon: "🪝", bg: "linear-gradient(135deg, #b45309, #fde047)", desc: "Use your mechanical claw to reel in gold nuggets and treasures before time runs out.", file: "clgoldminer.html", external: false },
+      { title: "Granny 2", category: "Horror", icon: "🏚️", bg: "linear-gradient(135deg, #3f3f46, #7f1d1d)", desc: "Escape the locked house quietly before Granny and Grandpa catch you.", file: "clgranny22.html", external: false },
+      { title: "Rocket League", category: "Sports", icon: "⚽", bg: "linear-gradient(135deg, #2563eb, #f97316)", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", file: "rocket-league.html", external: false }
     ];
     const grid = document.getElementById('game-grid');
     const filterBar = document.getElementById('filter-bar');
@@ -191,7 +198,7 @@
       const recentGames = recentFiles.map(f => games.find(g => g.file === f)).filter(Boolean);
       if (recentGames.length === 0) { section.style.display = 'none'; return; }
       section.style.display = 'block';
-      list.innerHTML = recentGames.map(g => `<div class="recent-chip" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">▶ ${g.title}</div>`).join('');
+      list.innerHTML = recentGames.map(g => `<div class="recent-chip" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">${g.icon || '▶'} ${g.title}</div>`).join('');
     }
 
     function renderCategories() {
@@ -226,17 +233,23 @@
       }
       grid.innerHTML = filtered.map(g => {
         const isFav = favorites.includes(g.file);
+        const thumbContent = g.img 
+          ? `<img src="${g.img}" alt="${g.title}" loading="lazy">` 
+          : `<div class="thumb-pattern"></div><span class="thumb-icon">${g.icon || '🕹️'}</span>`;
         return `
           <div class="card" onclick="handleGameClick('${g.title.replace(/'/g, "\\'")}', '${g.file}', ${g.external})">
-            <div>
-              <div class="card-top">
-                <div class="tags"><span class="tag">${g.category}</span>${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}</div>
-                <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav(event, '${g.file}')">${isFav ? '❤️' : '🤍'}</button>
-              </div>
-              <h2>${g.title}</h2>
-              <p>${g.desc}</p>
+            <div class="card-thumb" style="background: ${g.bg || 'linear-gradient(135deg, #1e293b, #0f172a)'};">
+              ${thumbContent}
+              <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav(event, '${g.file}')">${isFav ? '❤️' : '🤍'}</button>
             </div>
-            <div class="play-btn">▶ PLAY NOW</div>
+            <div class="card-body">
+              <div>
+                <div class="tags"><span class="tag">${g.category}</span>${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}</div>
+                <h2>${g.title}</h2>
+                <p>${g.desc}</p>
+              </div>
+              <div class="play-btn">▶ PLAY NOW</div>
+            </div>
           </div>`;
       }).join('');
     }
