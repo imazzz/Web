@@ -88,23 +88,13 @@
       <h1>🕹️ NEXUS ARCADE</h1>
       <span class="count-badge" id="game-count">0 Games</span>
     </div>
-        <div class="top-actions">
+    <div class="top-actions">
       <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
       <button class="random-btn" onclick="playRandom()">🎲 Random</button>
       <button class="btn" onclick="openSettings()" title="Settings">⚙️ Settings</button>
     </div>
-      <div class="theme-dots" title="Change Theme Color">
-        <div class="dot active" style="background:#00f5d4;" onclick="setTheme('#00f5d4', 'rgba(0, 245, 212, 0.2)', this)"></div>
-        <div class="dot" style="background:#ff4d6d;" onclick="setTheme('#ff4d6d', 'rgba(255, 77, 109, 0.2)', this)"></div>
-        <div class="dot" style="background:#a855f7;" onclick="setTheme('#a855f7', 'rgba(168, 85, 247, 0.2)', this)"></div>
-        <div class="dot" style="background:#38b000;" onclick="setTheme('#38b000', 'rgba(56, 176, 0, 0.2)', this)"></div>
-      </div>
-      <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
-      <button class="random-btn" onclick="playRandom()">🎲 Random</button>
-    </div>
   </header>
 
-  <!-- Recently Played Section -->
   <div id="recent-section">
     <div class="recent-header">
       <span>🕒 Recently Played</span>
@@ -117,7 +107,6 @@
 
   <div class="grid" id="game-grid"></div>
 
-  <!-- Integrated Game Player -->
   <div id="player-modal" class="modal">
     <div class="player-bar">
       <h2 id="current-title">Game Title</h2>
@@ -130,7 +119,6 @@
     <iframe id="game-frame" src=""></iframe>
   </div>
 
-  <!-- External Tab Warning Modal -->
   <div id="warn-modal" class="modal">
     <div class="warn-box">
       <h3>⚠️ External Tab Notice</h3>
@@ -141,7 +129,7 @@
       </div>
     </div>
   </div>
-  <!-- Settings Modal -->
+
   <div id="settings-modal" class="modal">
     <div class="warn-box" style="border-color: var(--accent); text-align: left;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
