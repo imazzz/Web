@@ -172,7 +172,7 @@
     </div>
   </div>
 
-    <script>
+      <script>
     const games = [
       { title: "1v1.LOL", category: "Shooter", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
       { title: "Among Us", category: "Strategy", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
@@ -191,7 +191,7 @@
       { title: "Learn to Fly 2", category: "Arcade", desc: "Launch your penguin off ramps and upgrade gliders to smash icebergs.", file: "cllearntofly2.html", external: false },
       { title: "Learn to Fly 3", category: "Arcade", desc: "Build custom spacecrafts and launch your penguin all the way to space.", file: "cllearntofly3.html", external: false },
       { title: "Learn to Fly Idle", category: "Arcade", desc: "Upgrade cannons and automate destruction in this addictive idle spin-off.", file: "cllearntoflyidle.html", external: false },
-      { title: "Pink Bike", category: "Sports", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "clpinkbike.html", external: false }
+      { title: "Pink Bike", category: "Sports", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "clpinkbike.html", external: false },
       { title: "Geometry Dash Lite", category: "Arcade", desc: "Jump, fly, and flip your way through rhythm-based obstacle courses.", file: "clgdlite.html", external: false }
     ];
 
@@ -361,6 +361,7 @@
     function goFullscreen() {
       if (frame.requestFullscreen) frame.requestFullscreen();
     }
+
     function openSettings() {
       document.getElementById('settings-modal').style.display = 'flex';
     }
@@ -373,13 +374,10 @@
       document.title = title;
       const link = document.querySelector("link[rel*='icon']");
       if (link) {
-        link.href = `data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>`;
-      }
-    }
-
-    renderRecent();
-    renderCategories();
-    updateView();
-  </script>
-</body>
-</html>
+Use code with caution.
+link.href = data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>;
+}
+}
+renderRecent();
+renderCategories();
+updateView();
