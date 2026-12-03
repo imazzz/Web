@@ -73,6 +73,30 @@ z<!DOCTYPE html>
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
     </div>
   </header>
+<!-- SECCIÓN PROXY / NAVEGADOR PRINCIPAL EN GRANDE -->
+<section id="proxy-hero" style="max-width: 1200px; margin: 20px auto; padding: 16px; background: var(--card-bg, #111827); border: 1px solid var(--accent, #06b6d4); border-radius: 14px; box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);">
+  
+  <!-- Barra superior de controles y accesos rápidos -->
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;">
+    <button onclick="loadProxyApp('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
+    <button onclick="loadProxyApp('https://tiktok.com')" style="background: #000000; color: #25f4ee; border: 1px solid #fe2c55; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🎵 TikTok</button>
+    <button onclick="loadProxyApp('https://youtube.com')" style="background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">▶️ YouTube</button>
+    <button onclick="loadProxyApp('https://google.com')" style="background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Google</button>
+
+    <!-- Buscador / Barra de URL -->
+    <form onsubmit="event.preventDefault(); loadProxyApp(document.getElementById('proxy-url-input').value);" style="flex: 1; display: flex; gap: 6px; min-width: 220px;">
+      <input id="proxy-url-input" type="text" placeholder="Escribe una URL o busca..." style="flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #374151; background: #030712; color: white; outline: none;">
+      <button type="submit" style="background: var(--accent, #06b6d4); color: #000; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;">Ir</button>
+    </form>
+
+    <!-- Pantalla completa y Modo Sin Historial -->
+    <button onclick="document.getElementById('main-proxy-frame').requestFullscreen()" style="background: #1f2937; color: white; border: 1px solid #374151; padding: 8px 12px; border-radius: 8px; cursor: pointer;">⛶ Fullscreen</button>
+    <button onclick="openCloakedTab()" style="background: #10b981; color: #000; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">🕵️ Sin Historial</button>
+  </div>
+
+  <!-- IFRAME EN GRANDE -->
+  <iframe id="main-proxy-frame" src="https://google.com" style="width: 100%; height: 620px; border: none; border-radius: 10px; background: #000;" allowfullscreen></iframe>
+</section>
 
   <div id="recent-section">
     <div class="recent-header">
@@ -135,6 +159,44 @@ z<!DOCTYPE html>
     </div>
   </div>
   <script>
+    // Cambia esta URL por la de tu servidor proxy si tienes uno (ej: "https://onrender.com")
+// Si la dejas vacía "", intentará cargar la URL directamente en el iframe.
+const PROXY_PREFIX = ""; 
+
+function loadProxyApp(input) {
+  let url = input.trim();
+  if (!url) return;
+
+  // Si no empieza por http, lo convierte en búsqueda o le añade https://
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    if (url.includes('.') && !url.includes(' ')) {
+      url = 'https://' + url;
+    } else {
+      url = 'https://google.com' + encodeURIComponent(url);
+    }
+  }
+
+  document.getElementById('proxy-url-input').value = url;
+  const frame = document.getElementById('main-proxy-frame');
+  
+  // Si tienes un proxy configurado, codifica la URL; si no, la carga directa
+  frame.src = PROXY_PREFIX ? PROXY_PREFIX + encodeURIComponent(url) : url;
+}
+
+function openCloakedTab() {
+  const win = window.open('about:blank', '_blank');
+  if (!win) {
+    alert('Permite las ventanas emergentes para abrir en modo sin historial.');
+    return;
+  }
+  win.document.title = localStorage.getItem('cloakTitle') || 'Google Drive';
+  const iframe = win.document.createElement('iframe');
+  iframe.src = window.location.href;
+  iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:none;margin:0;';
+  win.document.body.style.margin = '0';
+  win.document.body.appendChild(iframe);
+}
+
     const games = [
       { title: "1v1.LOL", category: "Shooter", img: "1v1LOL.webp", icon: "🏗️", bg: "linear-gradient(135deg, #1d4ed8, #06b6d4)", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
       { title: "Among Us", category: "Strategy", img: "amongus.webp", icon: "🚀", bg: "linear-gradient(135deg, #b91c1c, #1e1b4b)", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
