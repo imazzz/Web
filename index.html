@@ -73,30 +73,30 @@
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
     </div>
   </header>
-  <!-- BUSCADOR INTEGRADO EN GRANDE -->
+    <!-- BUSCADOR INTEGRADO EN GRANDE -->
   <section id="browser-hero" style="max-width: 1150px; margin: 0 auto 25px; background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 16px; box-shadow: 0 8px 25px var(--accent-glow);">
     
     <!-- Barra de accesos rápidos y buscador -->
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;">
-      <button type="button" onclick="loadBrowserUrl('https://google.com')" style="background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Google</button>
-      <button type="button" onclick="openAppSafe('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
+      <button type="button" onclick="loadBrowserUrl('https://bing.com')" style="background: #0284c7; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Bilatzailea</button>
+      <button type="button" onclick="openAppSafe('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
       <button type="button" onclick="openAppSafe('https://tiktok.com')" style="background: #000000; color: #25f4ee; border: 1px solid #fe2c55; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🎵 TikTok</button>
-      <button type="button" onclick="openAppSafe('https://youtube.com')" style="background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">▶️ YouTube</button>
-      <button type="button" onclick="loadBrowserUrl('https://wikipedia.org')" style="background: #374151; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📚 Wikipedia</button>
+      <button type="button" onclick="openAppSafe('https://youtube.com')" style="background: #dc2626; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">▶️ YouTube</button>
+      <button type="button" onclick="loadBrowserUrl('https://wikipedia.org')" style="background: #374151; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📚 Wikipedia</button>
 
       <!-- Barra de búsqueda / URL -->
       <form onsubmit="event.preventDefault(); loadBrowserUrl(document.getElementById('browser-url-input').value);" style="flex: 1; display: flex; gap: 6px; min-width: 220px;">
-        <input id="browser-url-input" type="text" placeholder="Busca en Google (ej: instagram, tiktok...) o escribe una URL..." style="flex: 1; padding: 9px 14px; border-radius: 8px; border: 1px solid #2b2d42; background: var(--bg); color: white; outline: none;">
-        <button type="submit" class="btn" style="background: var(--accent); color: #0f111a;">Buscar</button>
+        <input id="browser-url-input" type="text" placeholder="Bilatu edo idatzi URL bat (ej: instagram, tiktok...)" style="flex: 1; padding: 9px 14px; border-radius: 8px; border: 1px solid #2b2d42; background: var(--bg); color: #ffffff; outline: none;">
+        <button type="submit" style="background: var(--accent, #00f5d4); color: #0f111a; border: none; padding: 9px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;">Bilatu</button>
       </form>
 
       <!-- Controles de pantalla completa y modo oculto -->
-      <button type="button" class="btn" onclick="document.getElementById('main-browser-frame').requestFullscreen()">⛶ Fullscreen</button>
-      <button type="button" class="btn" style="background: var(--accent); color: #0f111a;" onclick="openCloakedTab()">🕵️ Sin Historial</button>
+      <button type="button" onclick="document.getElementById('main-browser-frame').requestFullscreen()" style="background: #2b2d42; color: #ffffff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">⛶ Fullscreen</button>
+      <button type="button" onclick="openCloakedTab()" style="background: var(--accent, #00f5d4); color: #0f111a; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🕵️ Sin Historial</button>
     </div>
 
-    <!-- Cuadro grande de búsqueda -->
-    <iframe id="main-browser-frame" src="https://google.com" style="width: 100%; max-width: 100%; height: 560px; border: 2px solid #2b2d42; border-radius: 12px; background: #ffffff;" allowfullscreen></iframe>
+    <!-- Cuadro grande de búsqueda (Bing carga sin bloqueos) -->
+    <iframe id="main-browser-frame" src="https://bing.com" style="width: 100%; max-width: 100%; height: 560px; border: 2px solid #2b2d42; border-radius: 12px; background: #ffffff;" allowfullscreen></iframe>
   </section>
 
   <div id="recent-section">
