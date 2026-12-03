@@ -160,12 +160,11 @@
     </div>
   </div>
   <script>
-        function loadBrowserUrl(input) {
+     function loadBrowserUrl(input) {
       let query = input.trim();
       if (!query) return;
 
       const lower = query.toLowerCase();
-      // Si escribes directamente instagram, tiktok o youtube en el buscador, los abre sin que el iframe dé error
       if (lower === 'instagram' || lower.includes('instagram.com')) {
         openAppSafe('https://instagram.com');
         return;
@@ -183,30 +182,13 @@
       if (!url.startsWith('http://') && !url.startsWith('https://')) {
         url = (url.includes('.') && !url.includes(' '))
           ? 'https://' + url
-          : 'https://google.com' + encodeURIComponent(url);
+          : 'https://bing.com' + encodeURIComponent(url);
       }
 
       document.getElementById('browser-url-input').value = url;
       document.getElementById('main-browser-frame').src = url;
     }
 
-    function openAppSafe(url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function openCloakedTab() {
-      const win = window.open('about:blank', '_blank');
-      if (!win) {
-        alert('Permite las ventanas emergentes (pop-ups) para abrir sin dejar historial.');
-        return;
-      }
-      win.document.title = document.title || 'Google';
-      const iframe = win.document.createElement('iframe');
-      iframe.src = window.location.href;
-      iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:none;margin:0;padding:0;max-width:none;';
-      win.document.body.style.margin = '0';
-      win.document.body.appendChild(iframe);
-    }
 
     const games = [
       { title: "1v1.LOL", category: "Shooter", img: "1v1LOL.webp", icon: "🏗️", bg: "linear-gradient(135deg, #1d4ed8, #06b6d4)", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
