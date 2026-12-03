@@ -73,75 +73,68 @@
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
     </div>
   </header>
-<!-- SECCIÓN PROXY / NAVEGADOR PRINCIPAL EN GRANDE -->
-<section id="proxy-hero" style="max-width: 1200px; margin: 20px auto; padding: 16px; background: var(--card-bg, #111827); border: 1px solid var(--accent, #06b6d4); border-radius: 14px; box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);">
-  
-  <!-- Barra superior de controles y accesos rápidos -->
-  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;">
-    <button onclick="loadProxyApp('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
-    <button onclick="loadProxyApp('https://tiktok.com')" style="background: #000000; color: #25f4ee; border: 1px solid #fe2c55; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🎵 TikTok</button>
-    <button onclick="loadProxyApp('https://youtube.com')" style="background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">▶️ YouTube</button>
-    <button onclick="loadProxyApp('https://google.com')" style="background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Google</button>
-
-    <!-- Buscador / Barra de URL -->
-    <form onsubmit="event.preventDefault(); loadProxyApp(document.getElementById('proxy-url-input').value);" style="flex: 1; display: flex; gap: 6px; min-width: 220px;">
-      <input id="proxy-url-input" type="text" placeholder="Escribe una URL o busca..." style="flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #374151; background: #030712; color: white; outline: none;">
-      <button type="submit" style="background: var(--accent, #06b6d4); color: #000; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;">Ir</button>
-    </form>
-
-    <!-- Pantalla completa y Modo Sin Historial -->
-    <button onclick="document.getElementById('main-proxy-frame').requestFullscreen()" style="background: #1f2937; color: white; border: 1px solid #374151; padding: 8px 12px; border-radius: 8px; cursor: pointer;">⛶ Fullscreen</button>
-    <button onclick="openCloakedTab()" style="background: #10b981; color: #000; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">🕵️ Sin Historial</button>
-  </div>
-
-  <!-- IFRAME EN GRANDE -->
-  <iframe id="main-proxy-frame" src="https://google.com" style="width: 100%; height: 620px; border: none; border-radius: 10px; background: #000;" allowfullscreen></iframe>
-</section>
 
   <div id="recent-section">
     <div class="recent-header">
-@@ -135,162 +159,200 @@
+      <span>🕒 Recently Played</span>
+      <button class="clear-recent" onclick="clearRecent()">Clear history</button>
+    </div>
+    <div class="recent-list" id="recent-list"></div>
+  </div>
+
+  <div class="filter-bar" id="filter-bar"></div>
+  <div class="grid" id="game-grid"></div>
+
+  <div id="player-modal" class="modal">
+    <div class="player-bar">
+      <h2 id="current-title">Game Title</h2>
+      <div>
+        <button class="btn" onclick="openCurrentInTab()">↗ New Tab</button>
+        <button class="btn" onclick="goFullscreen()">⛶ Fullscreen</button>
+        <button class="btn" onclick="closeGame()">✖ Close</button>
+      </div>
+    </div>
+    <iframe id="game-frame" src=""></iframe>
+  </div>
+
+  <div id="warn-modal" class="modal">
+    <div class="warn-box">
+      <h3>⚠️ External Tab Notice</h3>
+      <p><strong id="warn-game-name" style="color:white;">This game</strong> requires full browser resources and will open in a <strong>new tab</strong> to run smoothly.</p>
+      <div class="warn-actions">
+        <button class="btn" onclick="closeWarn()">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmExternalLaunch()">🚀 Open Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal">
+    <div class="warn-box" style="border-color: var(--accent); text-align: left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="color: var(--accent); margin:0;">⚙️ Platform Settings</h3>
+        <button class="btn" style="padding:5px 10px;" onclick="closeSettings()">✖</button>
+      </div>
+      <p style="margin-bottom:8px; color:white; font-weight:bold;">🎨 Theme Accent Color</p>
+      <div style="display:flex; gap:10px; margin-bottom:20px;">
+        <button class="btn" style="background:#00f5d4; color:#0f111a;" onclick="setTheme('#00f5d4', 'rgba(0, 245, 212, 0.2)')">Cyan</button>
+        <button class="btn" style="background:#ff4d6d; color:white;" onclick="setTheme('#ff4d6d', 'rgba(255, 77, 109, 0.2)')">Crimson</button>
+        <button class="btn" style="background:#a855f7; color:white;" onclick="setTheme('#a855f7', 'rgba(168, 85, 247, 0.2)')">Purple</button>
+        <button class="btn" style="background:#38b000; color:white;" onclick="setTheme('#38b000', 'rgba(56, 176, 0, 0.2)')">Matrix</button>
+      </div>
+      <p style="margin-bottom:8px; color:white; font-weight:bold;">🕵️ Tab Cloak (Disguise Tab)</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
+        <button class="btn" onclick="cloakTab('Nexus Arcade - Free Browser Games', '🕹️')">Default</button>
+        <button class="btn" onclick="cloakTab('My Drive - Google Drive', '📁')">Google Drive</button>
+        <button class="btn" onclick="cloakTab('Home - Classroom', '📚')">Classroom</button>
+      </div>
+      <p style="margin-bottom:8px; color:white; font-weight:bold;">🗑️ Storage Data</p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="clearRecent(); alert('History cleared!')">Clear History</button>
+        <button class="btn" onclick="localStorage.removeItem('nexus_favs'); favorites=[]; renderCategories(); updateView(); alert('Favorites cleared!')">Clear Favorites</button>
+      </div>
     </div>
   </div>
   <script>
-    // Cambia esta URL por la de tu servidor proxy si tienes uno (ej: "https://onrender.com")
-// Si la dejas vacía "", intentará cargar la URL directamente en el iframe.
-const PROXY_PREFIX = ""; 
-
-function loadProxyApp(input) {
-  let url = input.trim();
-  if (!url) return;
-
-  // Si no empieza por http, lo convierte en búsqueda o le añade https://
-  if (!url.startsWith('http://') && !url.startsWith('https://')) {
-    if (url.includes('.') && !url.includes(' ')) {
-      url = 'https://' + url;
-    } else {
-      url = 'https://google.com' + encodeURIComponent(url);
-    }
-  }
-
-  document.getElementById('proxy-url-input').value = url;
-  const frame = document.getElementById('main-proxy-frame');
-  
-  // Si tienes un proxy configurado, codifica la URL; si no, la carga directa
-  frame.src = PROXY_PREFIX ? PROXY_PREFIX + encodeURIComponent(url) : url;
-}
-
-function openCloakedTab() {
-  const win = window.open('about:blank', '_blank');
-  if (!win) {
-    alert('Permite las ventanas emergentes para abrir en modo sin historial.');
-    return;
-  }
-  win.document.title = localStorage.getItem('cloakTitle') || 'Google Drive';
-  const iframe = win.document.createElement('iframe');
-  iframe.src = window.location.href;
-  iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:none;margin:0;';
-  win.document.body.style.margin = '0';
-  win.document.body.appendChild(iframe);
-}
-
     const games = [
       { title: "1v1.LOL", category: "Shooter", img: "1v1LOL.webp", icon: "🏗️", bg: "linear-gradient(135deg, #1d4ed8, #06b6d4)", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
       { title: "Among Us", category: "Strategy", img: "amongus.webp", icon: "🚀", bg: "linear-gradient(135deg, #b91c1c, #1e1b4b)", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "Among Us.html", external: false },
@@ -160,11 +153,11 @@ function openCloakedTab() {
       { title: "Learn to Fly 2", category: "Arcade", img: "Ltf2.webp", icon: "🐧", bg: "linear-gradient(135deg, #2563eb, #38bdf8)", desc: "Launch your penguin off ramps and upgrade gliders to smash icebergs.", file: "cllearntofly2.html", external: false },
       { title: "Learn to Fly 3", category: "Arcade", img: "ltf3.jpeg", icon: "🛸", bg: "linear-gradient(135deg, #4f46e5, #090d16)", desc: "Build custom spacecrafts and launch your penguin all the way to space.", file: "cllearntofly3.html", external: false },
       { title: "Learn to Fly Idle", category: "Arcade", img: "ltf-idle.webp", icon: "💣", bg: "linear-gradient(135deg, #0d9488, #115e59)", desc: "Upgrade cannons and automate destruction in this addictive idle spin-off.", file: "cllearntoflyidle.html", external: false },
-      { title: "Pink Bike", category: "Sports", img: "grimdonutgame.jpg", icon: "🚲", bg: "linear-gradient(135deg, #db2777, #831843)", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "pinkbike.html" },
+      { title: "Pink Bike", category: "Sports", img: "grimdonutgame.jpg", icon: "🚲", bg: "linear-gradient(135deg, #db2777, #831843)", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", file: "..." },
       { title: "Gold Digger FRVR", category: "Arcade", img: "gold-digger-frvr.avif", icon: "💎", bg: "linear-gradient(135deg, #92400e, #f59e0b)", desc: "Dig deep underground, collect valuable gems, and upgrade your mining gear.", file: "clgolddiggerfrvr.html", external: false },
       { title: "Gold Miner", category: "Classic", img: "goldminer.jpg", icon: "🪝", bg: "linear-gradient(135deg, #b45309, #fde047)", desc: "Use your mechanical claw to reel in gold nuggets and treasures before time runs out.", file: "clgoldminer.html", external: false },
       { title: "Granny 2", category: "Horror", img: "granny2.png", icon: "🏚️", bg: "linear-gradient(135deg, #3f3f46, #7f1d1d)", desc: "Escape the locked house quietly before Granny and Grandpa catch you.", file: "clgranny22.html", external: false },
-      { title: "Nitro Car", category: "Sports", img: "nitrocar.jpg", icon: "⚽", bg: "linear-gradient(135deg, #2563eb, #f97316)", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", file: "rocket-league.html" },
+      { title: "Nitro Car", category: "Sports", img: "nitrocar.jpg", icon: "⚽", bg: "linear-gradient(135deg, #2563eb, #f97316)", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", file: "..." },
       { title: "GunSpin", category: "Arcade", img: "gunspin.jpg", icon: "🔫", bg: "linear-gradient(135deg, #f59e0b, #b45309)", desc: "Shoot your gun to propel it across the desert using recoil and upgrade your firepower.", file: "clgun-spin.html" },
       { title: "Brawl Stars Simulator", category: "Shooter", img: "brawlstars.jpg", icon: "⭐", bg: "linear-gradient(135deg, #2563eb, #facc15)", desc: "Open Brawl Boxes, unlock your favorite Brawlers, and simulate battles in this fan-made experience.", file: "BS.html" },
     ];
