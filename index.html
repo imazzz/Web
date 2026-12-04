@@ -703,6 +703,8 @@ function switchTab(tab) {
         `.nav-btn[onclick="switchTab('${tab}')"]`
     ).classList.add('active');
 }
+    switchTab('games');
+    
     function browserBack() {
     if (browserHistoryIndex > 0) {
         browserHistoryIndex--;
