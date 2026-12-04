@@ -225,6 +225,63 @@
 .home-shortcuts button:hover {
     border-color: var(--accent);
 }
+ .browser-welcome {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #f5f5f5;
+}
+
+.browser-logo {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #ff7139;
+}
+
+.browser-welcome h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.browser-welcome p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.browser-welcome form {
+    display: flex;
+    gap: 10px;
+    width: min(600px, 100%);
+    padding: 8px;
+    border-radius: 16px;
+    background: #252a35;
+    border: 1px solid #414958;
+}
+
+.browser-welcome input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.browser-welcome button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 11px;
+    background: #ff7139;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -740,6 +797,29 @@ function switchTab(tab) {
     document.querySelector(
         `.nav-btn[onclick="switchTab('${tab}')"]`
     ).classList.add('active');
+}
+    function etaBrowserSearch(event) {
+    event.preventDefault();
+
+    const input = document.getElementById('eta-browser-search');
+    const value = input.value.trim();
+
+    if (!value) return;
+
+    const looksLikeWebsite = /^[\w-]+(\.[\w-]+)+/.test(value);
+
+    let destination;
+
+    if (looksLikeWebsite) {
+        destination = value.startsWith('http')
+            ? value
+            : 'https://' + value;
+    } else {
+        destination = 'https://www.google.com/search?q='
+            + encodeURIComponent(value);
+    }
+
+    window.open(destination, '_blank', 'noopener,noreferrer');
 }
     function browserBack() {
     if (browserHistoryIndex > 0) {
