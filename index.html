@@ -711,11 +711,11 @@ document.getElementById('main-browser-frame').src = url;
 function switchTab(tab) {
 
     const games = document.getElementById('games-panel');
-    const proxy = document.getElementById('browser-hero');
+    const browser = document.getElementById('browser-panel');
     const launcher = document.getElementById('launcher-panel');
 
     games.style.display = tab === 'games' ? 'block' : 'none';
-    proxy.style.display = tab === 'proxy' ? 'block' : 'none';
+    browser.style.display = tab === 'proxy' ? 'block' : 'none';
     launcher.style.display = tab === 'launcher' ? 'block' : 'none';
 
     document.querySelectorAll('.nav-btn').forEach(button => {
