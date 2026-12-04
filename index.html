@@ -329,68 +329,14 @@
         <button type="submit">Buscar</button>
     </form>
 </div>
-  <h2>🌐 ETA Gaming Browser</h2>
-  
-<div id="eta-cloudflare-status" style="padding:12px; margin:12px 0; border-radius:10px; background:var(--bg);">
-  ☁️ Connecting to ETA Gateway...
+<div class="browser-results">
+    <iframe
+        id="eta-browser-frame"
+        title="ETA Browser Results"
+        src="about:blank"
+        style="width:100%; height:650px; border:0; border-radius:12px;"
+    ></iframe>
 </div>
-
-<script>
-async function checkEtaGateway() {
-  const status = document.getElementById("eta-cloudflare-status");
-
-  try {
-    const response = await fetch(
-      "https://eta-gaming.lierimaz.workers.dev/"
-    );
-
-    const data = await response.json();
-
-    status.textContent = data.status === "online"
-      ? "🟢 ETA Gateway connected"
-      : "🟡 Gateway response received";
-
-  } catch (error) {
-    status.textContent = "🔴 Gateway connection failed";
-  }
-}
-
-checkEtaGateway();
-</script>
-
-<div style="display:flex; gap:8px; margin:15px 0; flex-wrap:wrap;">
-  <input
-    id="eta-browser-url"
-    type="text"
-    placeholder="Enter a URL..."
-    style="flex:1; min-width:200px; padding:12px; border-radius:9px; border:1px solid #888;"
-  >
-
-  <button onclick="etaNavigate()"
-    style="padding:12px 20px; border-radius:9px; background:var(--accent); color:white; border:0;">
-    Go
-  </button>
-</div>
-
-  <p>Browse compatible websites directly inside ETA Gaming.</p>
-
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-    <button onclick="openEtaPage('https://www.wikipedia.org/')">📚 Wikipedia</button>
-    <button onclick="openEtaPage('https://www.youtube.com/')">▶️ YouTube</button>
-  </div>
-
-  <iframe
-    id="main-browser-frame"
-    src="https://www.wikipedia.org/"
-    title="ETA Gaming Browser"
-    style="width:100%; height:650px; border:2px solid #2b2d42; border-radius:12px; background:white;"
-    allowfullscreen>
-  </iframe>
-
-  <p id="browser-message" style="font-size:13px;">
-    Algunas páginas pueden bloquear su visualización integrada.
-  </p>
-
 </section>
 
 <script>
@@ -802,6 +748,7 @@ function switchTab(tab) {
     event.preventDefault();
 
     const input = document.getElementById('eta-browser-search');
+    const frame = document.getElementById('eta-browser-frame');
     const value = input.value.trim();
 
     if (!value) return;
@@ -811,15 +758,15 @@ function switchTab(tab) {
     let destination;
 
     if (looksLikeWebsite) {
-        destination = value.startsWith('http')
+        destination = /^https?:\/\//i.test(value)
             ? value
             : 'https://' + value;
     } else {
         destination = 'https://www.google.com/search?q='
             + encodeURIComponent(value);
     }
-
-    window.open(destination, '_blank', 'noopener,noreferrer');
+    document.querySelector('.browser-results').style.display = 'block';
+    frame.src = destination;
 }
     function browserBack() {
     if (browserHistoryIndex > 0) {
