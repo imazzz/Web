@@ -801,7 +801,8 @@ function switchTab(tab) {
     ).classList.add('active');
 }
     
-async function etaBrowserSearch(event) {
+
+function etaBrowserSearch(event) {
     event.preventDefault();
 
     const input = document.getElementById("eta-browser-search");
@@ -812,57 +813,28 @@ async function etaBrowserSearch(event) {
 
     if (!query) {
         status.textContent = "Escribe algo para buscar.";
-        results.replaceChildren();
         return;
     }
 
-    status.textContent = "Buscando resultados...";
+    status.textContent = "Preparando búsqueda...";
     results.replaceChildren();
 
-    try {
-        const url =
-            "https://es.wikipedia.org/w/api.php?action=query" +
-            "&list=search&srsearch=" + encodeURIComponent(query) +
-            "&format=json&origin=*&utf8=1";
+    const link = document.createElement("a");
+    link.href = "https://duckduckgo.com/?q=" + encodeURIComponent(query);
+    link.target = "_self";
+    link.textContent = "Ver resultados de DuckDuckGo";
 
-        const response = await fetch(url);
+    link.style.display = "inline-block";
+    link.style.padding = "14px 20px";
+    link.style.background = "#2563eb";
+    link.style.color = "white";
+    link.style.borderRadius = "10px";
+    link.style.textDecoration = "none";
 
-        if (!response.ok) {
-            throw new Error("Error de conexión");
-        }
-
-        const data = await response.json();
-        const pages = data.query.search;
-
-        if (pages.length === 0) {
-            status.textContent = "No se encontraron resultados.";
-            return;
-        }
-
-        status.textContent = "Resultados encontrados: " + pages.length;
-
-        pages.forEach(page => {
-            const card = document.createElement("article");
-            card.className = "eta-result";
-
-            const link = document.createElement("a");
-            link.textContent = page.title;
-            link.href =
-                "https://es.wikipedia.org/wiki/" +
-                encodeURIComponent(page.title.replace(/ /g, "_"));
-
-            const description = document.createElement("p");
-            description.innerHTML = page.snippet;
-
-            card.append(link, description);
-            results.appendChild(card);
-        });
-
-    } catch (error) {
-        status.textContent =
-            "No se pudo conectar con el servicio de búsqueda. Inténtalo de nuevo.";
-    }
+    results.appendChild(link);
+    status.textContent = "Búsqueda preparada.";
 }
+
 
     function browserBack() {
     if (browserHistoryIndex > 0) {
