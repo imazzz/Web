@@ -752,26 +752,34 @@ function switchTab(tab) {
     function etaBrowserSearch(event) {
     event.preventDefault();
 
-    const input = document.getElementById('eta-browser-search');
-    const frame = document.getElementById('eta-browser-frame');
+    const input = document.getElementById("eta-browser-search");
+    const frame = document.getElementById("eta-browser-frame");
+    const results = document.querySelector(".browser-results");
+    const status = document.getElementById("browser-status");
+
     const value = input.value.trim();
 
-    if (!value) return;
-
-    const looksLikeWebsite = /^[\w-]+(\.[\w-]+)+/.test(value);
-
-    let destination;
-
-    if (looksLikeWebsite) {
-        destination = /^https?:\/\//i.test(value)
-            ? value
-            : 'https://' + value;
-    } else {
-        destination = 'https://www.google.com/search?q='
-            + encodeURIComponent(value);
+    if (!value) {
+        status.textContent = "Escribe algo para buscar.";
+        results.style.display = "block";
+        return;
     }
-    document.querySelector('.browser-results').style.display = 'block';
-    frame.src = "https://example.com";
+
+    const looksLikeUrl =
+        /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i.test(value);
+
+    const destination = looksLikeUrl
+        ? (value.startsWith("http") ? value : "https://" + value)
+        : "https://www.google.com/search?q=" + encodeURIComponent(value);
+
+    results.style.display = "block";
+    status.textContent = "Cargando: " + value;
+
+    frame.onload = function () {
+        status.textContent = "Contenido cargado (si la página permite mostrarse aquí).";
+    };
+
+    frame.src = destination;
 }
     function browserBack() {
     if (browserHistoryIndex > 0) {
