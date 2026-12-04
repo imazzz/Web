@@ -257,6 +257,21 @@
 
 
 <section id="browser-panel">
+  <div class="browser-welcome">
+    <div class="browser-logo">🌐 ETA Browser</div>
+    <h1>¿Qué quieres explorar?</h1>
+    <p>Busca en Internet o introduce una dirección web.</p>
+
+    <form onsubmit="etaBrowserSearch(event)">
+        <input
+            id="eta-browser-search"
+            type="text"
+            placeholder="Buscar o escribir una dirección..."
+            autocomplete="off"
+        >
+        <button type="submit">Buscar</button>
+    </form>
+</div>
   <h2>🌐 ETA Gaming Browser</h2>
   
 <div id="eta-cloudflare-status" style="padding:12px; margin:12px 0; border-radius:10px; background:var(--bg);">
