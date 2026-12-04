@@ -159,20 +159,20 @@
     </div>
   </div>
   <script>
-        function loadBrowserUrl(input) {
+    function loadBrowserUrl(input) {
       let query = input.trim();
       if (!query) return;
 
       const lower = query.toLowerCase();
-      // Si escribes directamente instagram, tiktok o youtube en el buscador, los abre sin que el iframe dé error
       if (lower === 'instagram' || lower.includes('instagram.com')) {
-        loadBrowserUrl('https://instagram.com');
+        openAppSafe('https://instagram.com');
         return;
       }
       if (lower === 'tiktok' || lower.includes('tiktok.com')) {
-        loadBrowserUrl('https://tiktok.com');
+        openAppSafe('https://tiktok.com');
         return;
       }
+
       let url = query;
       if (!url.startsWith('http://') && !url.startsWith('https://')) {
         url = (url.includes('.') && !url.includes(' '))
@@ -180,16 +180,10 @@
           : 'https://youtube-nocookie.com' + encodeURIComponent(url);
       }
 
-      let url = query;
-      if (!url.startsWith('http://') && !url.startsWith('https://')) {
-        url = (url.includes('.') && !url.includes(' '))
-          ? 'https://' + url
-          : 'https://google.com' + encodeURIComponent(url);
-      }
-
       document.getElementById('browser-url-input').value = url;
       document.getElementById('main-browser-frame').src = url;
     }
+
 
     function openAppSafe(url) {
       window.open(url, '_blank', 'noopener,noreferrer');
