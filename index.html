@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Google</title>
+  <h1>ETA Gaming</h1>
   <link rel="icon" href="googleicon.png">
   <style>
     :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --accent-glow: rgba(0, 245, 212, 0.2); --warn: #ffb703; --fav: #ff4d6d; --text: #ffffff; --muted: #8d99ae; }
@@ -112,6 +113,60 @@
     .app-info { padding: 12px; }
     .app-info h4 { font-size: 0.95rem; color: #fff; margin-bottom: 3px; }
     .app-info span { font-size: 0.75rem; color: var(--muted); }
+    /* HERO BANNER & APPS ROW */
+    .hero-banner {
+      max-width: 1150px; margin: 0 auto 28px; height: 340px; border-radius: 18px;
+      position: relative; overflow: hidden; border: 1px solid #2b2d42;
+      display: flex; align-items: flex-end; padding: 28px;
+      background: linear-gradient(135deg, #1e293b, #0f111a);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.75); transition: 0.4s;
+    }
+    .hero-overlay {
+      position: relative; z-index: 2; background: rgba(15, 17, 26, 0.82);
+      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 24px; border-radius: 14px; max-width: 420px;
+    }
+    .hero-overlay h2 { font-size: 1.6rem; margin-bottom: 6px; color: #fff; }
+    .hero-overlay p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; line-height: 1.4; }
+    .hero-btn {
+      background: var(--accent); color: #0f111a; border: none; padding: 10px 20px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+    }
+    .hero-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--accent-glow); }
+    .hero-dots {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 2;
+    }
+    .hero-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4);
+      cursor: pointer; border: none; transition: 0.2s;
+    }
+    .hero-dot.active { background: var(--accent); transform: scale(1.25); }
+
+    /* OTHER APPS & SERVICES EN FILA HORIZONTAL */
+    .apps-section { max-width: 1150px; margin: 0 auto 30px; }
+    .apps-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .apps-header h3 { font-size: 1.15rem; color: #fff; }
+    .apps-row {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px;
+    }
+    .app-card {
+      background: var(--card); border: 1px solid #2b2d42; border-radius: 14px;
+      overflow: hidden; cursor: pointer; transition: 0.25s;
+    }
+    .app-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px var(--accent-glow); }
+    .app-icon-box {
+      height: 110px; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .app-info { padding: 12px; }
+    .app-info h4 { font-size: 0.95rem; color: #fff; margin-bottom: 3px; }
+    .app-info span { font-size: 0.75rem; color: var(--muted); }
+
   </style>
 </head>
 <body>
@@ -241,6 +296,53 @@
     </div>
   </div>
   <script>
+        function openAppSafe(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openAppInPage(title, url) {
+      document.getElementById('current-title').innerText = title;
+      frame.src = url;
+      modal.style.display = 'flex';
+    }
+
+    const featuredSlides = [
+      { title: "Nitro Car", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", img: "nitrocar.jpg", file: "rocket-league.html", external: false },
+      { title: "Pink Bike", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", img: "grimdonutgame.jpg", file: "pinkbike.html", external: false },
+      { title: "Brawl Stars Simulator", desc: "Open Brawl Boxes, unlock your favorite Brawlers, and simulate battles in this fan-made experience.", img: "brawlstars.jpg", file: "BS.html", external: false },
+      { title: "Granny 2", desc: "Escape the locked house quietly before Granny and Grandpa catch you.", img: "granny2.png", file: "clgranny22.html", external: false },
+      { title: "GunSpin", desc: "Shoot your gun to propel it across the desert using recoil and upgrade your firepower.", img: "gunspin.jpg", file: "clgun-spin.html", external: false }
+    ];
+    let currentSlide = 0;
+
+    function setHeroSlide(index) {
+      currentSlide = index;
+      const s = featuredSlides[index];
+      document.getElementById('hero-title').innerText = s.title;
+      document.getElementById('hero-desc').innerText = s.desc;
+      document.getElementById('hero-img').src = s.img;
+      document.getElementById('hero-play-btn').onclick = () => handleGameClick(s.title, s.file, s.external);
+      document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    document.getElementById('hero-dots').innerHTML = featuredSlides.map((_, i) =>
+      `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="manualSlide(${i})"></button>`
+    ).join('');
+
+    let slideTimer = setInterval(() => {
+      setHeroSlide((currentSlide + 1) % featuredSlides.length);
+    }, 4000);
+
+    function manualSlide(index) {
+      setHeroSlide(index);
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        setHeroSlide((currentSlide + 1) % featuredSlides.length);
+      }, 4000);
+    }
+
+    setHeroSlide(0);
+
      function loadBrowserUrl(input) {
       let query = input.trim();
       if (!query) return;
