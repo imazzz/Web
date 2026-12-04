@@ -240,7 +240,22 @@
     <h2 style="margin-bottom:20px;">
         🚀 App Launcher
     </h2>
-
+<input
+    type="text"
+    id="launcher-search"
+    placeholder="🔍 Search apps..."
+    oninput="filterLauncher()"
+    style="
+        width:100%;
+        padding:14px;
+        margin-bottom:20px;
+        border-radius:12px;
+        background:#1a1d2d;
+        color:white;
+        border:1px solid #2b2d42;
+        outline:none;
+    "
+>
     <div class="launcher-grid">
 
         <div class="launcher-card" onclick="loadBrowserUrl('https://www.youtube.com')">
@@ -575,6 +590,27 @@ function browserForward() {
 function browserReload() {
     const frame = document.getElementById('main-browser-frame');
     frame.src = frame.src;
+}
+    function filterLauncher() {
+
+    const query = document
+        .getElementById('launcher-search')
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll('.launcher-card');
+
+    cards.forEach(card => {
+
+        const name = card
+            .querySelector('h3')
+            .textContent
+            .toLowerCase();
+
+        card.style.display = name.includes(query)
+            ? 'block'
+            : 'none';
+
+    });
 }
     renderRecent();
     renderCategories();
