@@ -136,6 +136,31 @@
     color: var(--muted);
     font-size: 13px;
 }
+    .browser-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.browser-controls button {
+    background: #2b2d42;
+    color: white;
+    border: 1px solid #41445a;
+    border-radius: 9px;
+    padding: 9px 15px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.browser-controls button:hover {
+    background: var(--accent);
+    color: #111;
+}
+
+.browser-lock {
+    color: var(--muted);
+}
   </style>
 </head>
 <body>
@@ -167,6 +192,17 @@
     <!-- BUSCADOR INTEGRADO EN GRANDE -->
 <section id="browser-hero" style="display: none; max-width: 1150px; margin: 0 auto 25px; background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 16px;">
     <!-- Barra de accesos rápidos y buscador -->
+  <div class="browser-controls">
+
+    <button onclick="browserBack()">←</button>
+
+    <button onclick="browserForward()">→</button>
+
+    <button onclick="browserReload()">↻</button>
+
+    <span class="browser-lock">🔒</span>
+
+</div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;">
       <button type="btn" onclick="loadBrowserUrl('https://google.com')" style="background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Google</button>
       <button type="btn" onclick="loadBrowserUrl('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
@@ -317,7 +353,15 @@
       }
 
       document.getElementById('browser-url-input').value = url;
-      document.getElementById('main-browser-frame').src = url;
+      browserHistory = browserHistory.slice(
+    0,
+    browserHistoryIndex + 1
+);
+
+browserHistory.push(url);
+browserHistoryIndex++;
+
+document.getElementById('main-browser-frame').src = url;
     }
 
 
@@ -374,7 +418,8 @@
     let favorites = JSON.parse(localStorage.getItem('nexus_favs') || '[]');
     let recentFiles = JSON.parse(localStorage.getItem('nexus_recent') || '[]');
     let pendingExternalUrl = "";
-
+    let browserHistory = [];
+    let browserHistoryIndex = -1;
     document.getElementById('game-count').innerText = `${games.length} Games`;
 
     function setTheme(color, glow) {
@@ -510,6 +555,26 @@ function switchTab(tab) {
     document.querySelector(
         `.nav-btn[onclick="switchTab('${tab}')"]`
     ).classList.add('active');
+}
+    function browserBack() {
+    if (browserHistoryIndex > 0) {
+        browserHistoryIndex--;
+        document.getElementById('main-browser-frame').src =
+            browserHistory[browserHistoryIndex];
+    }
+}
+
+function browserForward() {
+    if (browserHistoryIndex < browserHistory.length - 1) {
+        browserHistoryIndex++;
+        document.getElementById('main-browser-frame').src =
+            browserHistory[browserHistoryIndex];
+    }
+}
+
+function browserReload() {
+    const frame = document.getElementById('main-browser-frame');
+    frame.src = frame.src;
 }
     renderRecent();
     renderCategories();
