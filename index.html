@@ -443,9 +443,41 @@
     </div>
   </div>
   <script>
-    function loadBrowserUrl(input) {
-      let query = input.trim();
-      if (!query) return;
+    
+function loadBrowserUrl(input) {
+    let query = input.trim();
+
+    if (!query) return;
+
+    let url;
+
+    if (/^https?:\/\//i.test(query)) {
+        url = query;
+    } else if (
+        /^[a-z0-9-]+\.[a-z]{2,}/i.test(query) &&
+        !query.includes(" ")
+    ) {
+        url = "https://" + query;
+    } else {
+        url = "https://www.google.com/search?q=" +
+              encodeURIComponent(query);
+    }
+
+    document.getElementById('browser-url-input').value = url;
+
+    const frame = document.getElementById('main-browser-frame');
+
+    browserHistory = browserHistory.slice(
+        0,
+        browserHistoryIndex + 1
+    );
+
+    browserHistory.push(url);
+    browserHistoryIndex++;
+
+    frame.src = url;
+}
+
 
       const lower = query.toLowerCase();
       if (lower === 'instagram' || lower.includes('instagram.com')) {
