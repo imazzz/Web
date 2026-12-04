@@ -167,15 +167,15 @@
       const lower = query.toLowerCase();
       // Si escribes directamente instagram, tiktok o youtube en el buscador, los abre sin que el iframe dé error
       if (lower === 'instagram' || lower.includes('instagram.com')) {
-        openAppSafe('https://instagram.com');
+        loadBrowserUrl('https://instagram.com');
         return;
       }
       if (lower === 'tiktok' || lower.includes('tiktok.com')) {
-        openAppSafe('https://tiktok.com');
+        loadBrowserUrl('https://tiktok.com');
         return;
       }
       if (lower === 'youtube' || lower.includes('youtube.com')) {
-        openAppSafe('https://youtube.com');
+        loadBrowserUrl('https://youtube.com');
         return;
       }
 
