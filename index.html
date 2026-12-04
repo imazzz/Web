@@ -800,38 +800,70 @@ function switchTab(tab) {
         `.nav-btn[onclick="switchTab('${tab}')"]`
     ).classList.add('active');
 }
-    function etaBrowserSearch(event) {
+    
+async function etaBrowserSearch(event) {
     event.preventDefault();
 
     const input = document.getElementById("eta-browser-search");
-    const frame = document.getElementById("eta-browser-frame");
-    const results = document.querySelector(".browser-results");
     const status = document.getElementById("browser-status");
+    const results = document.getElementById("eta-search-results");
 
-    const value = input.value.trim();
+    const query = input.value.trim();
 
-    if (!value) {
+    if (!query) {
         status.textContent = "Escribe algo para buscar.";
-        results.style.display = "block";
+        results.replaceChildren();
         return;
     }
 
-    const looksLikeUrl =
-        /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i.test(value);
+    status.textContent = "Buscando resultados...";
+    results.replaceChildren();
 
-    const destination = looksLikeUrl
-        ? (value.startsWith("http") ? value : "https://" + value)
-        : "https://www.google.com/search?q=" + encodeURIComponent(value);
+    try {
+        const url =
+            "https://es.wikipedia.org/w/api.php?action=query" +
+            "&list=search&srsearch=" + encodeURIComponent(query) +
+            "&format=json&origin=*&utf8=1";
 
-    results.style.display = "block";
-    status.textContent = "Cargando: " + value;
+        const response = await fetch(url);
 
-    frame.onload = function () {
-        status.textContent = "Contenido cargado (si la página permite mostrarse aquí).";
-    };
+        if (!response.ok) {
+            throw new Error("Error de conexión");
+        }
 
-    frame.src = destination;
+        const data = await response.json();
+        const pages = data.query.search;
+
+        if (pages.length === 0) {
+            status.textContent = "No se encontraron resultados.";
+            return;
+        }
+
+        status.textContent = "Resultados encontrados: " + pages.length;
+
+        pages.forEach(page => {
+            const card = document.createElement("article");
+            card.className = "eta-result";
+
+            const link = document.createElement("a");
+            link.textContent = page.title;
+            link.href =
+                "https://es.wikipedia.org/wiki/" +
+                encodeURIComponent(page.title.replace(/ /g, "_"));
+
+            const description = document.createElement("p");
+            description.innerHTML = page.snippet;
+
+            card.append(link, description);
+            results.appendChild(card);
+        });
+
+    } catch (error) {
+        status.textContent =
+            "No se pudo conectar con el servicio de búsqueda. Inténtalo de nuevo.";
+    }
 }
+
     function browserBack() {
     if (browserHistoryIndex > 0) {
         browserHistoryIndex--;
