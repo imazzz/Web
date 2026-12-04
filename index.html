@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Google</title>
-  <h1>ETA Gaming</h1>
   <link rel="icon" href="googleicon.png">
   <style>
     :root { --bg: #0f111a; --card: #1a1d2d; --accent: #00f5d4; --accent-glow: rgba(0, 245, 212, 0.2); --warn: #ffb703; --fav: #ff4d6d; --text: #ffffff; --muted: #8d99ae; }
@@ -60,190 +59,66 @@
     .warn-box h3 { color: var(--warn); font-size: 1.4rem; margin-bottom: 12px; }
     .warn-box p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
     .warn-actions { display: flex; gap: 12px; justify-content: center; }
-     /* HERO BANNER & APPS ROW */
-    .hero-banner {
-      max-width: 1150px; margin: 0 auto 28px; height: 340px; border-radius: 18px;
-      position: relative; overflow: hidden; border: 1px solid #2b2d42;
-      display: flex; align-items: flex-end; padding: 28px;
-      background: linear-gradient(135deg, #1e293b, #0f111a);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
-    }
-    .hero-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      filter: brightness(0.75); transition: 0.4s;
-    }
-    .hero-overlay {
-      position: relative; z-index: 2; background: rgba(15, 17, 26, 0.82);
-      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
-      padding: 20px 24px; border-radius: 14px; max-width: 420px;
-    }
-    .hero-overlay h2 { font-size: 1.6rem; margin-bottom: 6px; color: #fff; }
-    .hero-overlay p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; line-height: 1.4; }
-    .hero-btn {
-      background: var(--accent); color: #0f111a; border: none; padding: 10px 20px;
-      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
-    }
-    .hero-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--accent-glow); }
-    .hero-dots {
-      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 8px; z-index: 2;
-    }
-    .hero-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4);
-      cursor: pointer; border: none; transition: 0.2s;
-    }
-    .hero-dot.active { background: var(--accent); transform: scale(1.25); }
-
-    /* OTHER APPS & SERVICES */
-    .apps-section { max-width: 1150px; margin: 0 auto 30px; }
-    .apps-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .apps-header h3 { font-size: 1.15rem; color: #fff; }
-    .apps-row {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px;
-    }
-    .app-card {
-      background: var(--card); border: 1px solid #2b2d42; border-radius: 14px;
-      overflow: hidden; cursor: pointer; transition: 0.25s;
-    }
-    .app-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px var(--accent-glow); }
-    .app-icon-box {
-      height: 120px; display: flex; align-items: center; justify-content: center;
-      font-size: 3.4rem;
-    }
-    .app-info { padding: 12px; }
-    .app-info h4 { font-size: 0.95rem; color: #fff; margin-bottom: 3px; }
-    .app-info span { font-size: 0.75rem; color: var(--muted); }
-    /* HERO BANNER & APPS ROW */
-    .hero-banner {
-      max-width: 1150px; margin: 0 auto 28px; height: 340px; border-radius: 18px;
-      position: relative; overflow: hidden; border: 1px solid #2b2d42;
-      display: flex; align-items: flex-end; padding: 28px;
-      background: linear-gradient(135deg, #1e293b, #0f111a);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
-    }
-    .hero-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      filter: brightness(0.75); transition: 0.4s;
-    }
-    .hero-overlay {
-      position: relative; z-index: 2; background: rgba(15, 17, 26, 0.82);
-      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
-      padding: 20px 24px; border-radius: 14px; max-width: 420px;
-    }
-    .hero-overlay h2 { font-size: 1.6rem; margin-bottom: 6px; color: #fff; }
-    .hero-overlay p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; line-height: 1.4; }
-    .hero-btn {
-      background: var(--accent); color: #0f111a; border: none; padding: 10px 20px;
-      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
-    }
-    .hero-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--accent-glow); }
-    .hero-dots {
-      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 8px; z-index: 2;
-    }
-    .hero-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4);
-      cursor: pointer; border: none; transition: 0.2s;
-    }
-    .hero-dot.active { background: var(--accent); transform: scale(1.25); }
-
-    /* OTHER APPS & SERVICES EN FILA HORIZONTAL */
-    .apps-section { max-width: 1150px; margin: 0 auto 30px; }
-    .apps-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .apps-header h3 { font-size: 1.15rem; color: #fff; }
-    .apps-row {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px;
-    }
-    .app-card {
-      background: var(--card); border: 1px solid #2b2d42; border-radius: 14px;
-      overflow: hidden; cursor: pointer; transition: 0.25s;
-    }
-    .app-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 8px 20px var(--accent-glow); }
-    .app-icon-box {
-      height: 110px; display: flex; align-items: center; justify-content: center;
-      font-size: 3rem;
-    }
-    .app-info { padding: 12px; }
-    .app-info h4 { font-size: 0.95rem; color: #fff; margin-bottom: 3px; }
-    .app-info span { font-size: 0.75rem; color: var(--muted); }
-
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">
+      <h1>ETA Gaming</h1>
+      <span class="count-badge" id="game-count">0 Games</span>
+    </div>
+    <div class="top-actions">
+      <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
+      <button class="random-btn" onclick="playRandom()">🎲 Random</button>
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
     </div>
   </header>
+  <!-- BUSCADOR INTEGRADO EN GRANDE -->
     <!-- BUSCADOR INTEGRADO EN GRANDE -->
   <section id="browser-hero" style="max-width: 1150px; margin: 0 auto 25px; background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 16px; box-shadow: 0 8px 25px var(--accent-glow);">
-    
+
     <!-- Barra de accesos rápidos y buscador -->
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;">
+      <button type="button" onclick="loadBrowserUrl('https://google.com')" style="background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Google</button>
+      <button type="button" onclick="openAppSafe('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
       <button type="button" onclick="loadBrowserUrl('https://bing.com')" style="background: #0284c7; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🔍 Bilatzailea</button>
       <button type="button" onclick="openAppSafe('https://instagram.com')" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📸 Instagram</button>
       <button type="button" onclick="openAppSafe('https://tiktok.com')" style="background: #000000; color: #25f4ee; border: 1px solid #fe2c55; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🎵 TikTok</button>
+      <button type="button" onclick="openAppSafe('https://youtube.com')" style="background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">▶️ YouTube</button>
+      <button type="button" onclick="loadBrowserUrl('https://wikipedia.org')" style="background: #374151; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📚 Wikipedia</button>
       <button type="button" onclick="openAppSafe('https://youtube.com')" style="background: #dc2626; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">▶️ YouTube</button>
       <button type="button" onclick="loadBrowserUrl('https://wikipedia.org')" style="background: #374151; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">📚 Wikipedia</button>
 
       <!-- Barra de búsqueda / URL -->
       <form onsubmit="event.preventDefault(); loadBrowserUrl(document.getElementById('browser-url-input').value);" style="flex: 1; display: flex; gap: 6px; min-width: 220px;">
+        <input id="browser-url-input" type="text" placeholder="Busca en Google (ej: instagram, tiktok...) o escribe una URL..." style="flex: 1; padding: 9px 14px; border-radius: 8px; border: 1px solid #2b2d42; background: var(--bg); color: white; outline: none;">
+        <button type="submit" class="btn" style="background: var(--accent); color: #0f111a;">Buscar</button>
         <input id="browser-url-input" type="text" placeholder="Bilatu edo idatzi URL bat (ej: instagram, tiktok...)" style="flex: 1; padding: 9px 14px; border-radius: 8px; border: 1px solid #2b2d42; background: var(--bg); color: #ffffff; outline: none;">
         <button type="submit" style="background: var(--accent, #00f5d4); color: #0f111a; border: none; padding: 9px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;">Bilatu</button>
       </form>
 
       <!-- Controles de pantalla completa y modo oculto -->
+      <button type="button" class="btn" onclick="document.getElementById('main-browser-frame').requestFullscreen()">⛶ Fullscreen</button>
+      <button type="button" class="btn" style="background: var(--accent); color: #0f111a;" onclick="openCloakedTab()">🕵️ Sin Historial</button>
       <button type="button" onclick="document.getElementById('main-browser-frame').requestFullscreen()" style="background: #2b2d42; color: #ffffff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">⛶ Fullscreen</button>
       <button type="button" onclick="openCloakedTab()" style="background: var(--accent, #00f5d4); color: #0f111a; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;">🕵️ Sin Historial</button>
-  <!-- HERO BANNER DESTACADO -->
-  <section class="hero-banner" id="hero-banner">
-    <img id="hero-img" class="hero-bg" src="MC1.8.8.webp" alt="Featured Game">
-    <div class="hero-overlay">
-      <h2 id="hero-title">Eaglercraft 1.8.8</h2>
-      <p id="hero-desc">Classic block-building and survival crafting right in your browser.</p>
-      <button class="hero-btn" id="hero-play-btn" onclick="handleGameClick('Eaglercraft 1.8.8', 'clEaglercraftX188(u29) (1).html', false)">▶ Open game</button>
     </div>
-    <div class="hero-dots" id="hero-dots"></div>
-  </section>
 
+    <!-- Cuadro grande de búsqueda -->
+    <iframe id="main-browser-frame" src="https://google.com" style="width: 100%; max-width: 100%; height: 560px; border: 2px solid #2b2d42; border-radius: 12px; background: #ffffff;" allowfullscreen></iframe>
     <!-- Cuadro grande de búsqueda (Bing carga sin bloqueos) -->
     <iframe id="main-browser-frame" src="https://bing.com" style="width: 100%; max-width: 100%; height: 560px; border: 2px solid #2b2d42; border-radius: 12px; background: #ffffff;" allowfullscreen></iframe>
-  <!-- OTHER APPS & SERVICES -->
-  <section class="apps-section">
-    <div class="apps-header">
-      <h3>Other Apps & Services</h3>
-      <button class="clear-recent" onclick="openCloakedTab()">🕵️ Abrir todo Sin Historial</button>
-    </div>
-    <div class="apps-row">
-      <div class="app-card" onclick="openAppSafe('https://tiktok.com')">
-        <div class="app-icon-box" style="background: #000000;">🎵</div>
-        <div class="app-info"><h4>TikTok</h4><span>Abrir TikTok</span></div>
-      </div>
-      <div class="app-card" onclick="openAppSafe('https://instagram.com')">
-        <div class="app-icon-box" style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);">📸</div>
-        <div class="app-info"><h4>Instagram</h4><span>Abrir Instagram</span></div>
-      </div>
-      <div class="app-card" onclick="openAppSafe('https://youtube.com')">
-        <div class="app-icon-box" style="background: #ff0000;">▶️</div>
-        <div class="app-info"><h4>YouTube</h4><span>Abrir YouTube</span></div>
-      </div>
-      <div class="app-card" onclick="openAppSafe('https://google.com')">
-        <div class="app-icon-box" style="background: #1a73e8;">🔍</div>
-        <div class="app-info"><h4>Google</h4><span>Buscador</span></div>
-      </div>
-      <div class="app-card" onclick="openAppInPage('Wikipedia', 'https://wikipedia.org')">
-        <div class="app-icon-box" style="background: #374151;">📚</div>
-        <div class="app-info"><h4>Wikipedia</h4><span>En la misma página</span></div>
-      </div>
-      <div class="app-card" onclick="openCloakedTab()">
-        <div class="app-icon-box" style="background: #0f766e;">🕵️</div>
-        <div class="app-info"><h4>Cloak Mode</h4><span>about:blank (Sin historial)</span></div>
-      </div>
-    </div>
   </section>
 
   <div id="recent-section">
     <div class="recent-header">
       <span>🕒 Recently Played</span>
-      
+      <button class="clear-recent" onclick="clearRecent()">Clear history</button>
+    </div>
+    <div class="recent-list" id="recent-list"></div>
+  </div>
+
+  <div class="filter-bar" id="filter-bar"></div>
   <div class="grid" id="game-grid"></div>
 
   <div id="player-modal" class="modal">
@@ -296,58 +171,12 @@
     </div>
   </div>
   <script>
-        function openAppSafe(url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function openAppInPage(title, url) {
-      document.getElementById('current-title').innerText = title;
-      frame.src = url;
-      modal.style.display = 'flex';
-    }
-
-    const featuredSlides = [
-      { title: "Nitro Car", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", img: "nitrocar.jpg", file: "rocket-league.html", external: false },
-      { title: "Pink Bike", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", img: "grimdonutgame.jpg", file: "pinkbike.html", external: false },
-      { title: "Brawl Stars Simulator", desc: "Open Brawl Boxes, unlock your favorite Brawlers, and simulate battles in this fan-made experience.", img: "brawlstars.jpg", file: "BS.html", external: false },
-      { title: "Granny 2", desc: "Escape the locked house quietly before Granny and Grandpa catch you.", img: "granny2.png", file: "clgranny22.html", external: false },
-      { title: "GunSpin", desc: "Shoot your gun to propel it across the desert using recoil and upgrade your firepower.", img: "gunspin.jpg", file: "clgun-spin.html", external: false }
-    ];
-    let currentSlide = 0;
-
-    function setHeroSlide(index) {
-      currentSlide = index;
-      const s = featuredSlides[index];
-      document.getElementById('hero-title').innerText = s.title;
-      document.getElementById('hero-desc').innerText = s.desc;
-      document.getElementById('hero-img').src = s.img;
-      document.getElementById('hero-play-btn').onclick = () => handleGameClick(s.title, s.file, s.external);
-      document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === index));
-    }
-
-    document.getElementById('hero-dots').innerHTML = featuredSlides.map((_, i) =>
-      `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="manualSlide(${i})"></button>`
-    ).join('');
-
-    let slideTimer = setInterval(() => {
-      setHeroSlide((currentSlide + 1) % featuredSlides.length);
-    }, 4000);
-
-    function manualSlide(index) {
-      setHeroSlide(index);
-      clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        setHeroSlide((currentSlide + 1) % featuredSlides.length);
-      }, 4000);
-    }
-
-    setHeroSlide(0);
-
-     function loadBrowserUrl(input) {
+        function loadBrowserUrl(input) {
       let query = input.trim();
       if (!query) return;
 
       const lower = query.toLowerCase();
+      // Si escribes directamente instagram, tiktok o youtube en el buscador, los abre sin que el iframe dé error
       if (lower === 'instagram' || lower.includes('instagram.com')) {
         openAppSafe('https://instagram.com');
         return;
@@ -365,13 +194,30 @@
       if (!url.startsWith('http://') && !url.startsWith('https://')) {
         url = (url.includes('.') && !url.includes(' '))
           ? 'https://' + url
-          : 'https://bing.com' + encodeURIComponent(url);
+          : 'https://google.com' + encodeURIComponent(url);
       }
 
       document.getElementById('browser-url-input').value = url;
       document.getElementById('main-browser-frame').src = url;
     }
 
+    function openAppSafe(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openCloakedTab() {
+      const win = window.open('about:blank', '_blank');
+      if (!win) {
+        alert('Permite las ventanas emergentes (pop-ups) para abrir sin dejar historial.');
+        return;
+      }
+      win.document.title = document.title || 'Google';
+      const iframe = win.document.createElement('iframe');
+      iframe.src = window.location.href;
+      iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:none;margin:0;padding:0;max-width:none;';
+      win.document.body.style.margin = '0';
+      win.document.body.appendChild(iframe);
+    }
 
     const games = [
       { title: "1v1.LOL", category: "Shooter", img: "1v1LOL.webp", icon: "🏗️", bg: "linear-gradient(135deg, #1d4ed8, #06b6d4)", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
@@ -525,28 +371,6 @@
       const link = document.querySelector("link[rel*='icon']");
       if (link) link.href = `data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>`;
     }
-        const featuredSlides = [
-      { title: "Nitro Car", desc: "High-octane vehicular soccer—boost, jump, and score goals with rocket-powered cars.", img: "nitrocar.jpg", file: "rocket-league.html", external: false },
-      { title: "Pink Bike", desc: "Ride your BMX bike through challenging obstacle courses and stunts.", img: "grimdonutgame.jpg", file: "pinkbike.html", external: false },
-      { title: "Brawl Stars Simulator", desc: "Open Brawl Boxes, unlock your favorite Brawlers, and simulate battles in this fan-made experience.", img: "brawlstars.jpg", file: "BS.html", external: false },
-      { title: "Granny 2", desc: "Escape the locked house quietly before Granny and Grandpa catch you.", img: "granny2.png", file: "clgranny22.html", external: false },
-      { title: "GunSpin", desc: "Shoot your gun to propel it across the desert using recoil and upgrade your firepower.", img: "gunspin.jpg", file: "clgun-spin.html", external: false }
-    ];
-    let currentSlide = 0;
-
-    function setHeroSlide(index) {
-      currentSlide = index;
-      const s = featuredSlides[index];
-      document.getElementById('hero-title').innerText = s.title;
-      document.getElementById('hero-desc').innerText = s.desc;
-      document.getElementById('hero-img').src = s.img;
-      document.getElementById('hero-play-btn').onclick = () => handleGameClick(s.title, s.file, s.external);
-      document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === index));
-    }
-
-    document.getElementById('hero-dots').innerHTML = featuredSlides.map((_, i) =>
-      `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="setHeroSlide(${i})"></button>`
-    ).join('');
 
     renderRecent();
     renderCategories();
