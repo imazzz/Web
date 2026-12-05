@@ -370,28 +370,101 @@
 
 
 <section id="browser-panel">
-  <div class="browser-welcome">
-    <div class="browser-logo">🌐 ETA Browser</div>
-    <h1>¿Qué quieres explorar?</h1>
-    <p>Busca en Internet o introduce una dirección web.</p>
 
-    <form onsubmit="etaBrowserSearch(event)">
-        <input
-            id="eta-browser-search"
-            type="text"
-            placeholder="Buscar o escribir una dirección..."
-            autocomplete="off"
-        >
-        <button type="submit">Buscar</button>
-    </form>
-</div>
-<div class="browser-results">
-    <div id="browser-status" class="browser-status">
-        Write something to start searching.
+  <!-- Banner superior -->
+  <div class="proxy-hero">
+    <div class="proxy-hero-content">
+      <h1>Scramjet proxya</h1>
+      <p>Arakatu Internet UNBLOCKEDgames-etik.</p>
+    </div>
+  </div>
+
+  <!-- Ventana principal -->
+  <div class="proxy-window">
+
+    <!-- Cabecera del navegador -->
+    <div class="proxy-header">
+
+      <div class="proxy-logo">
+        <span class="proxy-logo-icon">△</span>
+        <span>UNBLOCKED<br>GAMES</span>
+      </div>
+
+      <span class="proxy-badge">PROXY</span>
+
+      <span class="proxy-engine">SCRAMJET MOTORRA</span>
+
     </div>
 
-    <div id="eta-search-results"></div>
-</div>
+    <!-- Barra de navegación -->
+    <div class="proxy-navigation">
+
+      <button type="button" id="proxy-back" title="Atzera">‹</button>
+      <button type="button" id="proxy-forward" title="Aurrera">›</button>
+      <button type="button" id="proxy-refresh" title="Freskatu">⟳</button>
+
+      <form id="proxy-form" class="proxy-address">
+
+        <span class="proxy-lock">♙</span>
+
+        <input
+          id="proxy-url"
+          type="text"
+          placeholder="Bilatu edo idatzi webgunearen helbidea"
+          autocomplete="off"
+        >
+
+        <button type="submit">Joan ↵</button>
+
+      </form>
+
+      <button type="button" id="proxy-home" title="Hasiera">⌂</button>
+
+    </div>
+
+    <!-- Pantaila nagusia -->
+    <div class="proxy-screen">
+
+      <div class="proxy-welcome" id="proxy-welcome">
+
+        <div class="proxy-big-logo">
+          <span>△</span>
+          <div>UNBLOCKED<br>GAMES</div>
+        </div>
+
+        <p class="proxy-subtitle">ZURE WEB NABIGATZAILEA</p>
+
+        <h2>Zer arakatu nahi duzu?</h2>
+
+        <p class="proxy-description">
+          Bilatu Interneten edo idatzi web-orri baten helbidea hasteko.
+        </p>
+
+        <form id="proxy-home-form" class="proxy-home-search">
+
+          <input
+            id="proxy-home-input"
+            type="text"
+            placeholder="Bilatu edo idatzi webgunearen helbidea"
+            autocomplete="off"
+          >
+
+          <button type="submit">Bilatu</button>
+
+        </form>
+
+        <p class="proxy-tip">
+          Aholkua: sakatu Ctrl + L helbide-barrara joateko
+        </p>
+
+      </div>
+
+      <div id="proxy-view"></div>
+
+    </div>
+
+  </div>
+
 </section>
 
 <script>
