@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,68 +7,42 @@
   <title>ETA Gaming Browser</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
   <div class="toolbar">
-    <div class="toolbar__left">
-      <button id="back" type="button" title="Atrás">‹</button>
-      <button id="forward" type="button" title="Adelante">›</button>
-      <button id="reload" type="button" title="Recargar">⟳</button>
-    </div>
+    <button id="back" title="Atrás">‹</button>
+    <button id="forward" title="Adelante">›</button>
+    <button id="reload" title="Recargar">⟳</button>
 
     <form id="omnibox" class="omnibox">
-      <input
-        id="address"
+      <input id="address"
         type="text"
         placeholder="Buscar o introducir dirección"
-        autocomplete="off"
-      >
+        autocomplete="off">
     </form>
 
-    <button id="home" type="button" title="Inicio">⌂</button>
+    <button id="home" title="Inicio">⌂</button>
   </div>
 
-<p id="status" class="status">
-  ● ETA Browser listo
-</p>
-  
+  <p id="status" class="status">● ETA Browser listo</p>
+
   <main class="frames" id="frames">
     <div class="home-screen">
-  <div class="home-logo">△</div>
+      <div class="home-logo">△</div>
+      <h1>UNBLOCKED GAMES</h1>
+      <p class="subtitle">ETA GAMING BROWSER</p>
+      <div class="home-line"></div>
+      <h2>¿Qué quieres explorar?</h2>
+      <p>Busca una web o utiliza tus accesos directos.</p>
 
-  <h1>UNBLOCKED GAMES</h1>
-  <p class="subtitle">ETA GAMING BROWSER</p>
-
-  <div class="home-line"></div>
-
-  <h2>¿Qué quieres explorar?</h2>
-  <p>Escribe una dirección web o utiliza tus accesos directos.</p>
-
-  <div class="shortcuts">
-  <button type="button" onclick="openSite('https://www.wikipedia.org/')">Wikipedia</button>
-  <button type="button" onclick="openSite('https://www.google.com/')">Google</button>
-  <button type="button" onclick="openSite('https://www.youtube.com/')">YouTube</button>
-</div>
-</div>
+      <div class="shortcuts">
+        <button data-url="https://www.wikipedia.org/">Wikipedia</button>
+        <button data-url="https://www.google.com/">Google</button>
+        <button data-url="https://www.youtube.com/">YouTube</button>
+      </div>
+    </div>
   </main>
-<script>
-function openSite(url) {
-  const frames = document.getElementById("frames");
 
-  frames.innerHTML = `
-    <iframe
-      src="${url}"
-      class="frame"
-      title="Página web"
-      referrerpolicy="no-referrer"
-    ></iframe>
-  `;
-
-  document.getElementById("status").textContent =
-    "● Abriendo página...";
-}
-</script>
-  
+  <script src="browser.js"></script>
 </body>
 </html>
