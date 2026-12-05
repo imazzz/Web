@@ -51,6 +51,23 @@
 </div>
 </div>
   </main>
+<script>
+function openSite(url) {
+  const frames = document.getElementById("frames");
 
+  frames.innerHTML = `
+    <iframe
+      src="${url}"
+      class="frame"
+      title="Página web"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  `;
+
+  document.getElementById("status").textContent =
+    "● Abriendo página...";
+}
+</script>
+  
 </body>
 </html>
