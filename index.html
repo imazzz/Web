@@ -599,6 +599,33 @@
     }
 }
 
+    .proxy-shortcuts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.proxy-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: #20242c;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+}
+
+.proxy-shortcuts a:hover {
+  background: #303744;
+  transform: translateY(-2px);
+}
   </style>
 </head>
 <body>
@@ -717,10 +744,16 @@
         <p class="proxy-tip">
           Aholkua: sakatu Ctrl + L helbide-barrara joateko
         </p>
-
+        
+<div class="proxy-shortcuts">
+  <a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+  <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+  <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google</a>
+</div>
+        
       </div>
 
-      <div id="proxy-view">
+      <div id="proxy-view" style="display:none;">
   <iframe
     id="proxy-frame"
     title="ETA Browser"
