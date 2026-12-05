@@ -1215,6 +1215,79 @@ function browserReload() {
     renderRecent();
     renderCategories();
     updateView();
+  
+const proxyFrame = document.getElementById("proxy-frame");
+const proxyView = document.getElementById("proxy-view");
+const proxyWelcome = document.getElementById("proxy-welcome");
+const proxyUrl = document.getElementById("proxy-url");
+const proxyHomeInput = document.getElementById("proxy-home-input");
+
+function etaOpenPage(value) {
+    let address = value.trim();
+
+    if (!address) return;
+
+    if (!/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(address)) {
+        if (address.includes(".") && !address.includes(" ")) {
+            address = "https://" + address;
+        } else {
+            address = "https://duckduckgo.com/?q=" +
+                encodeURIComponent(address);
+        }
+    }
+
+    if (!["http:", "https:"].includes(new URL(address).protocol)) {
+        alert("Helbide mota hori ez dago erabilgarri.");
+        return;
+    }
+
+    proxyWelcome.style.display = "none";
+    proxyView.style.display = "block";
+
+    proxyFrame.src = address;
+    proxyUrl.value = address;
+}
+
+document.getElementById("proxy-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    etaOpenPage(proxyUrl.value);
+});
+
+document.getElementById("proxy-home-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    etaOpenPage(proxyHomeInput.value);
+});
+
+document.getElementById("proxy-home").addEventListener("click", function() {
+    proxyFrame.removeAttribute("src");
+    proxyView.style.display = "none";
+    proxyWelcome.style.display = "block";
+    proxyUrl.value = "";
+    proxyHomeInput.value = "";
+});
+
+document.getElementById("proxy-refresh").addEventListener("click", function() {
+    if (proxyFrame.src) {
+        proxyFrame.src = proxyFrame.src;
+    }
+});
+
+document.getElementById("proxy-back").addEventListener("click", function() {
+    try {
+        proxyFrame.contentWindow.history.back();
+    } catch (error) {
+        console.log("Nabigazioaren atzera botoia ez dago erabilgarri.");
+    }
+});
+
+document.getElementById("proxy-forward").addEventListener("click", function() {
+    try {
+        proxyFrame.contentWindow.history.forward();
+    } catch (error) {
+        console.log("Nabigazioaren aurrera botoia ez dago erabilgarri.");
+    }
+});
+
   </script>
 </body>
 </html>
