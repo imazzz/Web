@@ -338,6 +338,267 @@
 .eta-result small {
     color: #94a3b8;
 }
+ 
+/* ==================================
+   ETA GAMING - PROXY DESIGN
+================================== */
+
+#browser-panel {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 40px;
+    background: #111318;
+    color: #f5f5f5;
+}
+
+/* Banner superior */
+#browser-panel .proxy-hero {
+    min-height: 135px;
+    padding: 25px 4%;
+    background:
+        linear-gradient(90deg, rgba(10,12,18,.75), rgba(10,12,18,.35)),
+        url("argazkik/proxy-background.jpg") center/cover;
+}
+
+#browser-panel .proxy-hero h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+#browser-panel .proxy-hero p {
+    color: #c5c7ce;
+    margin: 0;
+}
+
+/* Ventana principal */
+#browser-panel .proxy-window {
+    width: 92%;
+    margin: 0 auto;
+    background: #1b1d22;
+    border: 1px solid #30333b;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+
+/* Cabecera */
+#browser-panel .proxy-header {
+    height: 66px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 0 22px;
+    border-bottom: 1px solid #292c33;
+}
+
+#browser-panel .proxy-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: 3px;
+}
+
+#browser-panel .proxy-logo-icon {
+    font-size: 36px;
+}
+
+#browser-panel .proxy-badge {
+    color: #ff626c;
+    background: #351d23;
+    border: 1px solid #612a34;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#browser-panel .proxy-engine {
+    margin-left: auto;
+    color: #858b99;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Barra de navegación */
+#browser-panel .proxy-navigation {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    background: #1b1d22;
+    border-bottom: 1px solid #30333b;
+}
+
+#browser-panel .proxy-navigation > button {
+    background: transparent;
+    border: 0;
+    color: #9299a6;
+    font-size: 24px;
+    cursor: pointer;
+    min-width: 28px;
+}
+
+#browser-panel .proxy-address {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 46px;
+    padding: 0 8px 0 16px;
+    border: 1px solid #393d47;
+    border-radius: 16px;
+    background: #101216;
+}
+
+#browser-panel .proxy-lock {
+    color: #8994a8;
+}
+
+#browser-panel .proxy-address input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+#browser-panel .proxy-address button,
+#browser-panel .proxy-home-search button {
+    background: #19df13;
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 22px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Pantalla central */
+#browser-panel .proxy-screen {
+    min-height: 560px;
+    background: radial-gradient(ellipse at center, #242424 0%, #111111 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+#browser-panel .proxy-welcome {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+}
+
+#browser-panel .proxy-big-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: 4px;
+}
+
+#browser-panel .proxy-big-logo > span {
+    font-size: 70px;
+}
+
+#browser-panel .proxy-subtitle {
+    margin-top: 40px;
+    color: #19df13;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#browser-panel .proxy-welcome h2 {
+    font-size: 36px;
+    margin: 14px 0;
+}
+
+#browser-panel .proxy-description {
+    color: #aab0bb;
+    font-size: 14px;
+}
+
+#browser-panel .proxy-home-search {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 8px;
+    border: 1px solid #41414a;
+    border-radius: 20px;
+    background: #1c1c20;
+}
+
+#browser-panel .proxy-home-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: white;
+}
+
+#browser-panel .proxy-home-search button {
+    padding: 14px 26px;
+}
+
+#browser-panel .proxy-tip {
+    margin-top: 18px;
+    color: #777d88;
+    font-size: 11px;
+}
+
+/* Zona de contenido */
+#browser-panel #proxy-view {
+    display: none;
+    width: 100%;
+    min-height: 560px;
+}
+
+/* Móvil */
+@media (max-width: 650px) {
+    #browser-panel .proxy-window {
+        width: 96%;
+    }
+
+    #browser-panel .proxy-header {
+        gap: 12px;
+        padding: 0 12px;
+    }
+
+    #browser-panel .proxy-engine {
+        font-size: 8px;
+    }
+
+    #browser-panel .proxy-navigation {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    #browser-panel .proxy-welcome h2 {
+        font-size: 26px;
+    }
+
+    #browser-panel .proxy-big-logo {
+        font-size: 25px;
+    }
+
+    #browser-panel .proxy-big-logo > span {
+        font-size: 48px;
+    }
+}
+
   </style>
 </head>
 <body>
