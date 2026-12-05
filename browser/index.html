@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETA Gaming Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar__left">
+      <button id="back" type="button" title="Atrás">‹</button>
+      <button id="forward" type="button" title="Adelante">›</button>
+      <button id="reload" type="button" title="Recargar">⟳</button>
+    </div>
+
+    <form id="omnibox" class="omnibox">
+      <input
+        id="address"
+        type="text"
+        placeholder="Buscar o introducir dirección"
+        autocomplete="off"
+      >
+    </form>
+
+    <button id="home" type="button" title="Inicio">⌂</button>
+  </div>
+
+  <p id="status" class="status" hidden></p>
+
+  <main class="frames" id="frames">
+    <div style="padding:30px;text-align:center">
+      <h2>△ ETA GAMING</h2>
+      <p>ETA Gaming Browser</p>
+      <p>Tu espacio de navegación.</p>
+    </div>
+  </main>
+
+</body>
+</html>
