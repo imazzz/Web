@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --bg-alt: #141414;
+  --fg: #d8d8d8;
+  --fg-dim: #8a8a8a;
+  --line: #2a2a2a;
+  --accent: #7ac0ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 monospace;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  border-color: var(--accent);
+}
+
+.omnibox {
+  flex: 1;
+}
+
+.omnibox input {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.omnibox input:focus {
+  border-color: var(--accent);
+}
+
+.status {
+  padding: 8px;
+  margin: 0;
+  color: var(--fg-dim);
+}
+
+.frames {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg);
+}
+
+@media (max-width: 600px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .omnibox {
+    flex-basis: 100%;
+  }
+}
