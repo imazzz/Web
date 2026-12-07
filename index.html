@@ -350,14 +350,6 @@
     <button class="nav-btn active" onclick="switchTab('games')">
         🎮 Games
     </button>
-
-    <button class="nav-btn" onclick="switchTab('proxy')">
-        🌐 Browser
-    </button>
-
-    <button class="nav-btn" onclick="switchTab('launcher')">
-        🚀 Launcher
-    </button>
 </nav>
     <div class="top-actions">
       <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
@@ -365,34 +357,6 @@
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
     </div>
   </header>
-  <!-- BUSCADOR INTEGRADO EN GRANDE -->
-    <!-- BUSCADOR INTEGRADO EN GRANDE -->
-
-
-<section id="browser-panel">
-  <div class="browser-welcome">
-    <div class="browser-logo">🌐 ETA Browser</div>
-    <h1>¿Qué quieres explorar?</h1>
-    <p>Busca en Internet o introduce una dirección web.</p>
-
-    <form onsubmit="etaBrowserSearch(event)">
-        <input
-            id="eta-browser-search"
-            type="text"
-            placeholder="Buscar o escribir una dirección..."
-            autocomplete="off"
-        >
-        <button type="submit">Buscar</button>
-    </form>
-</div>
-<div class="browser-results">
-    <div id="browser-status" class="browser-status">
-        Write something to start searching.
-    </div>
-
-    <div id="eta-search-results"></div>
-</div>
-</section>
 
 <script>
 function openEtaPage(url) {
