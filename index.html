@@ -346,7 +346,7 @@
       <h1>ZETA Gaming</h1>
       <span class="count-badge" id="game-count">0 Games</span>
     </div>
-
+<span class="count-badge" id="global-views">👁 VIEWS: 0</span>
     <div class="top-actions">
       <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
       <button class="random-btn" onclick="playRandom()">🎲 Random</button>
@@ -585,7 +585,35 @@ document.getElementById('main-browser-frame').src = url;
       win.document.body.style.margin = '0';
       win.document.body.appendChild(iframe);
     }
+const STATS_URL = "https://script.google.com/macros/s/AKfycbzaKdnOxzIDEszxJd2tI_sYnKqGKSycSvWDFanelJiMlejQ63S7ztAy6H2p4yKE0d6N_w/exec";
 
+let gameViews = {};
+
+function recordGameView(title) {
+  const img = new Image();
+  img.src = STATS_URL + "?juego=" + encodeURIComponent(title) + "&t=" + Date.now();
+}
+
+function loadGameStats() {
+  const callbackName = "etaStatsCallback";
+
+  window[callbackName] = function(data) {
+    document.getElementById("global-views").textContent =
+      "👁 VIEWS: " + (data.global || 0);
+
+    gameViews = data.games || {};
+    updateView();
+    delete window[callbackName];
+  };
+
+  const script = document.createElement("script");
+  script.src = STATS_URL + "?action=stats&callback=" + callbackName + "&t=" + Date.now();
+  script.onerror = function() {
+    delete window[callbackName];
+  };
+
+  document.body.appendChild(script);
+}
     const games = [
       { title: "1v1.LOL", category: "Shooter", img: "1v1LOL.webp", icon: "🏗️", bg: "linear-gradient(135deg, #1d4ed8, #06b6d4)", desc: "Build and battle in fast-paced 1v1 third-person shooting arenas.", file: "1v1LOL.html", external: false },
       { title: "Among Us", category: "Strategy", img: "amongus.webp", icon: "🚀", bg: "linear-gradient(135deg, #b91c1c, #1e1b4b)", desc: "Complete tasks on the spaceship or find the impostor among the crew.", file: "among-us.html", external: false },
@@ -715,7 +743,7 @@ document.getElementById('main-browser-frame').src = url;
             </div>
             <div class="card-body">
               <div>
-                <div class="tags"><span class="tag">${g.category}</span>${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}</div>
+                <div class="tags"><span class="tag">${g.category}</span>${g.external ? '<span class="tag tag-ext">↗ New Tab</span>' : ''}<span class="tag">👁 VIEWS: ${gameViews[g.title] || 0}</span></div>
                 <h2>${g.title}</h2>
                 <p>${g.desc}</p>
               </div>
@@ -732,6 +760,7 @@ document.getElementById('main-browser-frame').src = url;
 
     function handleGameClick(title, file, isExternal) {
       addRecent(file);
+      recordGameView(title);
       const safeUrl = encodeURI(file);
       if (isExternal) {
         document.getElementById('warn-game-name').innerText = title;
@@ -856,6 +885,7 @@ function browserReload() {
     renderRecent();
     renderCategories();
     updateView();
+    loadGameStats();
   </script>
 </body>
 </html>
