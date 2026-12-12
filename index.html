@@ -338,9 +338,76 @@
 .eta-result small {
     color: #94a3b8;
 }
+    #nickname-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #101322;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nickname-box {
+  background: #1a1d2d;
+  padding: 40px;
+  border-radius: 18px;
+  text-align: center;
+  width: 320px;
+  max-width: 85%;
+  border: 1px solid #343952;
+}
+
+.nickname-box h1 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.nickname-box p {
+  color: #aab0c5;
+}
+
+#nickname-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 20px 0 12px;
+  border-radius: 9px;
+  border: 1px solid #414866;
+  background: #101322;
+  color: white;
+  font-size: 16px;
+}
+
+.nickname-box button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #5865f2;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
+  <div id="nickname-screen">
+  <div class="nickname-box">
+    <h1>ZETA Gaming</h1>
+    <p>Welcome to ZETA Gaming!</p>
+
+    <input
+      type="text"
+      id="nickname-input"
+      placeholder="Nickname"
+      maxlength="20"
+    >
+
+    <button onclick="enterETA()">Continue</button>
+  </div>
+</div>
   <header>
     <div class="brand">
       <h1>ZETA Gaming</h1>
@@ -589,9 +656,27 @@ const STATS_URL = "https://script.google.com/macros/s/AKfycbzaKdnOxzIDEszxJd2tI_
 
 let gameViews = {};
 
+    let currentNickname = "Guest";
+
+function enterETA() {
+  const input = document.getElementById("nickname-input");
+  const nickname = input.value.trim();
+
+  currentNickname = nickname
+    ? nickname.substring(0, 20)
+    : "Guest";
+
+  const screen = document.getElementById("nickname-screen");
+  screen.style.display = "none";
+
+  recordGameView("ENTRADA:" + currentNickname);
+}
 function recordGameView(title) {
   const img = new Image();
-  img.src = STATS_URL + "?juego=" + encodeURIComponent(title) + "&t=" + Date.now();
+  img.src = STATS_URL
+    + "?juego=" + encodeURIComponent(title)
+    + "&nickname=" + encodeURIComponent(currentNickname)
+    + "&t=" + Date.now();
 }
 
 function loadGameStats() {
