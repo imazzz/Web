@@ -418,6 +418,9 @@
       <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
       <button class="random-btn" onclick="playRandom()">🎲 Random</button>
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
+      <button class="btn nav-btn" onclick="switchTab('cloud')">
+  ☁️ Cloud Gaming
+</button>
     </div>
   </header>
 
@@ -442,7 +445,48 @@ function etaNavigate() {
 
 </script>
 
+<section id="cloud-panel" style="display:none; max-width:1150px; margin:30px auto;">
 
+  <h2 style="margin-bottom:10px;">
+    ☁️ ETA Cloud Gaming
+  </h2>
+
+  <p style="color:#aaa; margin-bottom:20px;">
+    Play your favorite cloud games.
+  </p>
+
+  <div style="
+    background:#151b2d;
+    border:1px solid #343952;
+    border-radius:14px;
+    padding:12px;
+  ">
+
+    <iframe
+      src="https://play.geforcenow.com/"
+      title="NVIDIA GeForce NOW"
+      style="
+        width:100%;
+        height:700px;
+        border:0;
+        border-radius:10px;
+        background:#101322;
+      "
+      allow="autoplay; fullscreen; gamepad"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+  <p style="color:#999; font-size:12px; margin-top:12px;">
+    If the service does not load, open GeForce NOW in a new tab.
+    <a href="https://play.geforcenow.com/" target="_blank" rel="noopener noreferrer">
+      Open GeForce NOW
+    </a>
+  </p>
+
+</section>
+  
   <section id="games-panel">
   <div id="recent-section">
     <div class="recent-header">
@@ -877,20 +921,34 @@ function switchTab(tab) {
     const games = document.getElementById('games-panel');
     const browser = document.getElementById('browser-panel');
     const launcher = document.getElementById('launcher-panel');
+    const cloud = document.getElementById('cloud-panel');
 
     games.style.display = tab === 'games' ? 'block' : 'none';
-    browser.style.display = tab === 'proxy' ? 'block' : 'none';
-    launcher.style.display = tab === 'launcher' ? 'block' : 'none';
+
+    if (browser) {
+        browser.style.display = tab === 'proxy' ? 'block' : 'none';
+    }
+
+    if (launcher) {
+        launcher.style.display = tab === 'launcher' ? 'block' : 'none';
+    }
+
+    if (cloud) {
+        cloud.style.display = tab === 'cloud' ? 'block' : 'none';
+    }
 
     document.querySelectorAll('.nav-btn').forEach(button => {
         button.classList.remove('active');
     });
 
-    document.querySelector(
+    const activeButton = document.querySelector(
         `.nav-btn[onclick="switchTab('${tab}')"]`
-    ).classList.add('active');
+    );
+
+    if (activeButton) {
+        activeButton.classList.add('active');
+    }
 }
-    
 
 function etaBrowserSearch(event) {
     event.preventDefault();
