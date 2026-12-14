@@ -513,19 +513,52 @@ function etaNavigate() {
   </p>
 
 </section>
-  <section id="geforce-panel" style="display:none; max-width:1150px; margin:30px auto; color:white;">
-  <h2>☁️ GeForce NOW</h2>
+  
+<section id="geforce-panel" style="
+  display:none;
+  max-width:1150px;
+  margin:30px auto;
+  color:white;
+  min-height:520px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:radial-gradient(ellipse at center, #202c20 0%, #11151b 55%, #0b0e13 100%);
+  border:1px solid #29352a;
+  border-radius:22px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.35);
+">
+  <div style="padding:40px 20px;">
+    <h1 style="
+      font-size:clamp(38px, 7vw, 66px);
+      font-weight:900;
+      letter-spacing:-2px;
+      margin:0 0 38px;
+      color:#fff;
+      text-shadow:0 0 25px rgba(118,185,0,0.25);
+    ">GeForce NOW</h1>
 
-  <div style="background:#151b2d; padding:20px; border-radius:14px;">
-    <h3>GeForce NOW</h3>
-    <p>Category: Cloud Gaming</p>
-    <p>Play your favorite games with NVIDIA.</p>
-
-    <button onclick="window.open('https://play.geforcenow.com/', '_blank')">
+    <button onclick="window.open('https://play.geforcenow.com/', '_blank', 'noopener,noreferrer')" style="
+      padding:17px 58px;
+      border:1px solid #b5ff45;
+      border-radius:14px;
+      background:linear-gradient(135deg,#b6ff45 0%,#8bd600 45%,#76b900 100%);
+      color:#101509;
+      font-size:21px;
+      font-weight:900;
+      letter-spacing:2px;
+      cursor:pointer;
+      box-shadow:0 0 18px rgba(118,185,0,0.45), 0 8px 25px rgba(0,0,0,0.4);
+      transition:transform .2s ease, box-shadow .2s ease;
+    "
+    onmouseover="this.style.transform='scale(1.07)';this.style.boxShadow='0 0 32px rgba(150,255,30,0.7)'"
+    onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 0 18px rgba(118,185,0,0.45), 0 8px 25px rgba(0,0,0,0.4)'">
       ▶ PLAY
     </button>
   </div>
 </section>
+
   <section id="games-panel">
   <div id="recent-section">
     <div class="recent-header">
