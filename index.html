@@ -444,74 +444,46 @@ function etaNavigate() {
 
 </script>
 
-<section id="cloud-panel" style="display:none; max-width:1150px; margin:30px auto;">
-
-  <h2 style="margin-bottom:10px;">
-    ☁️ ETA Cloud Gaming
-  </h2>
-
-  <p style="color:#aaa; margin-bottom:20px;">
-    Play your favorite cloud games.
-  </p>
-
-  <div style="
-    background:#151b2d;
-    border:1px solid #343952;
-    border-radius:14px;
-    padding:12px;
-  ">
-
-   <div style="
-  min-height:500px;
-  display:flex;
-  flex-direction:column;
+<section id="geforce-panel" style="
+  display:none;
+  max-width:1150px;
+  min-height:520px;
+  margin:30px auto;
+  color:white;
   align-items:center;
   justify-content:center;
   text-align:center;
-  color:white;
-  padding:30px;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.62)),
+    url('./geforcenow.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1px solid #29352a;
+  border-radius:22px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.35);
 ">
+  <div style="padding:40px 20px;">
+    <h1 style="
+      font-size:clamp(38px, 7vw, 66px);
+      font-weight:900;
+      margin-bottom:38px;
+      text-shadow:0 0 25px rgba(0,0,0,0.8);
+    ">GeForce NOW</h1>
 
-  <h1 style="font-size:38px;">
-    ☁️ GeForce NOW
-  </h1>
-
-  <p style="color:#aaa; max-width:500px;">
-    Play your favorite games in the cloud.
-    Start your gaming experience with NVIDIA.
-  </p>
-
-  <button onclick="window.open('https://play.geforcenow.com/', '_blank', 'noopener,noreferrer')" style="
-  margin-top:25px;
-  padding:15px 38px;
-  border:1px solid #91d52a;
-  border-radius:12px;
-  background:linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.62)),url('geforcenow.jpg') center center / cover no-repeat;background:linear-gradient(135deg, #a4e637, #76b900);
-  color:#111;
-  font-size:19px;
-  font-weight:800;
-  letter-spacing:1px;
-  cursor:pointer;
-  box-shadow:0 5px 18px rgba(118,185,0,0.25);
-  transition:all 0.2s ease;
-">
-  ▶ PLAY NOW
-</button>
-
-  <p style="color:#888; font-size:12px; margin-top:20px;">
-    Powered by NVIDIA GeForce NOW
-  </p>
-
-</div>
+    <button onclick="window.open('https://play.geforcenow.com/', '_blank')" style="
+      padding:17px 58px;
+      border:1px solid #b5ff45;
+      border-radius:14px;
+      background:linear-gradient(135deg,#b6ff45,#76b900);
+      color:#101509;
+      font-size:21px;
+      font-weight:900;
+      letter-spacing:2px;
+      cursor:pointer;
+      box-shadow:0 0 25px rgba(118,185,0,0.5);
+    ">▶ PLAY</button>
   </div>
-
-  <p style="color:#999; font-size:12px; margin-top:12px;">
-    If the service does not load, open GeForce NOW in a new tab.
-    <a href="https://play.geforcenow.com/" target="_blank" rel="noopener noreferrer">
-      Open GeForce NOW
-    </a>
-  </p>
-
 </section>
   
 <section id="geforce-panel" style="
