@@ -418,9 +418,8 @@
       <input type="text" id="search" placeholder="Search games..." oninput="updateView()">
       <button class="random-btn" onclick="playRandom()">🎲 Random</button>
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
-      <button class="btn nav-btn" onclick="switchTab('cloud')">
-  ☁️ Cloud Gaming
-</button>
+      <button class="btn nav-btn" onclick="switchTab('cloud')">☁️ Cloud Gaming</button>
+      <button class="btn nav-btn" onclick="switchTab('geforce')">🎮 GeForce NOW</button>
     </div>
   </header>
 
@@ -515,7 +514,19 @@ function etaNavigate() {
   </p>
 
 </section>
-  
+  <section id="geforce-panel" style="display:none; max-width:1150px; margin:30px auto; color:white;">
+  <h2>☁️ GeForce NOW</h2>
+
+  <div style="background:#151b2d; padding:20px; border-radius:14px;">
+    <h3>GeForce NOW</h3>
+    <p>Category: Cloud Gaming</p>
+    <p>Play your favorite games with NVIDIA.</p>
+
+    <button onclick="window.open('https://play.geforcenow.com/', '_blank')">
+      ▶ PLAY
+    </button>
+  </div>
+</section>
   <section id="games-panel">
   <div id="recent-section">
     <div class="recent-header">
@@ -951,7 +962,8 @@ function switchTab(tab) {
     const browser = document.getElementById('browser-panel');
     const launcher = document.getElementById('launcher-panel');
     const cloud = document.getElementById('cloud-panel');
-
+    const geforce = document.getElementById('geforce-panel');
+  
     games.style.display = tab === 'games' ? 'block' : 'none';
 
     if (browser) {
@@ -979,6 +991,10 @@ function switchTab(tab) {
     }
 }
 
+if (geforce) {
+    geforce.style.display = tab === 'geforce' ? 'block' : 'none';
+}
+    
 function etaBrowserSearch(event) {
     event.preventDefault();
 
