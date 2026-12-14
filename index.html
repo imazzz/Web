@@ -963,8 +963,10 @@ function switchTab(tab) {
     const launcher = document.getElementById('launcher-panel');
     const cloud = document.getElementById('cloud-panel');
     const geforce = document.getElementById('geforce-panel');
-  
-    games.style.display = tab === 'games' ? 'block' : 'none';
+
+    if (games) {
+        games.style.display = tab === 'games' ? 'block' : 'none';
+    }
 
     if (browser) {
         browser.style.display = tab === 'proxy' ? 'block' : 'none';
@@ -976,6 +978,10 @@ function switchTab(tab) {
 
     if (cloud) {
         cloud.style.display = tab === 'cloud' ? 'block' : 'none';
+    }
+
+    if (geforce) {
+        geforce.style.display = tab === 'geforce' ? 'block' : 'none';
     }
 
     document.querySelectorAll('.nav-btn').forEach(button => {
@@ -990,11 +996,6 @@ function switchTab(tab) {
         activeButton.classList.add('active');
     }
 }
-
-if (geforce) {
-    geforce.style.display = tab === 'geforce' ? 'block' : 'none';
-}
-    
 function etaBrowserSearch(event) {
     event.preventDefault();
 
