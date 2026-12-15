@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Runner | ZETA Gaming</title>
+<style>
+:root{--bg:#090d1b;--panel:#151d32;--accent:#00d9ff;--text:#f4f7ff}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,#192b55,var(--bg) 55%);color:var(--text);font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
+main{width:min(900px,100%);background:rgba(21,29,50,.94);border:1px solid #30466d;border-radius:22px;padding:24px;box-shadow:0 20px 70px #0008}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap} h1{margin:0;font-size:clamp(25px,5vw,42px)} .tag{color:#9eafce;font-size:13px;letter-spacing:2px}
+#arena{position:relative;margin:20px 0;background:linear-gradient(180deg,#0b1831,#101326);border:1px solid #2c426a;border-radius:16px;min-height:390px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#hud{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#b9c9e8} button{border:0;border-radius:11px;background:linear-gradient(135deg,#087cff,#00d9ff);color:#06101e;font-weight:800;padding:11px 17px;cursor:pointer} button:hover{filter:brightness(1.12)} .muted{color:#9eafce} .big{font-size:clamp(50px,12vw,100px)} #message{font-size:18px;text-align:center;padding:18px;max-width:620px;line-height:1.5} .gamebtn{font-size:20px;min-width:120px;min-height:70px} .dot{position:absolute;border-radius:50%;cursor:pointer} .tile{width:65px;height:65px;border-radius:12px;margin:6px;cursor:pointer;font-size:26px} .row{display:flex;justify-content:center;flex-wrap:wrap} .bar{width:min(360px,85%);height:18px;background:#283957;border-radius:20px;overflow:hidden;margin:16px auto} .fill{height:100%;width:0;background:#00e5a8} canvas{display:block;width:100%;height:390px;touch-action:none} a{color:#7eeaff}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="tag">ZETA GAMING • Arcade</div><h1>🏃 Cyber Runner</h1></div><button onclick="location.reload()">↻ Restart</button></header>
+<div id="hud"><span>Score: <b id="score">0</b></span><span id="extra" class="muted"></span></div>
+<section id="arena"><div id="message"><div class="big">🏃</div><b>Jump over barriers with Space, click or tap. Survive as long as possible.</b><p><button id="start">PLAY</button></p></div></section>
+<p class="muted">Original mini-game • Runs locally in your browser • No downloads or external libraries</p>
+</main>
+<script>
+const arena=document.getElementById('arena'), msg=document.getElementById('message'), scoreEl=document.getElementById('score'), extra=document.getElementById('extra');
+let score=0, running=false, timer=null;
+function scoreBy(n=1){score+=n;scoreEl.textContent=score}
+function finish(text){running=false;if(timer)clearInterval(timer);msg.innerHTML='<div class="big">🏆</div><b>'+text+'</b><p>Final score: '+score+'</p><button onclick="location.reload()">PLAY AGAIN</button>';arena.innerHTML='';arena.appendChild(msg)}
+function startBasic(){score=0;scoreEl.textContent=0;running=true;msg.remove();}
+function makeTarget(){let d=document.createElement('button');d.className='dot';d.textContent='✦';d.style.cssText='width:58px;height:58px;left:'+Math.random()*78+'%;top:'+Math.random()*72+'%;background:#00d9ff;color:#06101e;font-size:25px';d.onclick=()=>{d.remove();scoreBy();if(score>=15)finish('Great run! You collected 15 stars.');else makeTarget()};arena.appendChild(d)}
+document.getElementById('start').onclick=()=>{
+startBasic();
+const id='cyber-runner.html';
+if(id==='galaxy-clicker.html'){let energy=0,rate=1;arena.innerHTML='<div style="text-align:center"><div class="big" id="star" style="cursor:pointer">🌟</div><h2><span id="energy">0</span> energy</h2><button id="upgrade">Upgrade • 10 energy</button></div>';let star=document.getElementById('star');star.onclick=()=>{energy+=rate;document.getElementById('energy').textContent=energy;scoreEl.textContent=energy};document.getElementById('upgrade').onclick=()=>{if(energy>=10){energy-=10;rate++;document.getElementById('energy').textContent=energy;document.getElementById('upgrade').textContent='Upgrade • '+(rate*10)+' energy'}};return}
+if(id==='crazy-blocks.html'){let colors=['🟦','🟩','🟪','🟨'];arena.innerHTML='<div class="row" id="tiles"></div><p id="hint">Click tiles to clear them. Clear 12!</p>';let box=document.getElementById('tiles');for(let i=0;i<20;i++){let b=document.createElement('button');b.className='tile';b.textContent=colors[Math.floor(Math.random()*4)];b.onclick=()=>{if(b.textContent!==''){b.textContent='';scoreBy();if(score>=12)finish('Board cleared!')}};box.appendChild(b)}return}
+if(id==='penalty-champions.html'||id==='basketball-legends.html'||id==='street-basketball.html'){arena.innerHTML='<div style="text-align:center"><div class="big">🥅</div><p>Choose your shot!</p><div class="row"><button class="gamebtn">↖</button><button class="gamebtn">↑</button><button class="gamebtn">↗</button></div></div>';arena.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(Math.random()>.35)scoreBy(2);else extra.textContent='Saved!';if(score>=10)finish('Amazing shooting!')});return}
+if(id==='tower-defense.html'){arena.innerHTML='<div style="text-align:center"><div class="big">🏰</div><p>Tap to place a tower and earn points.</p><button id="place">PLACE TOWER</button></div>';document.getElementById('place').onclick=()=>{scoreBy(2);if(score>=20)finish('Your kingdom is defended!')};return}
+if(id==='mini-golf-world.html'){arena.innerHTML='<div style="text-align:center"><div class="big">⛳</div><p>Click to take a shot. Get 5 points!</p><button id="shot">SWING</button></div>';document.getElementById('shot').onclick=()=>{scoreBy(Math.random()>.3?2:1);if(score>=10)finish('Hole in one spirit!')};return}
+if(id==='flappy-rocket.html'||id==='cyber-runner.html'||id==='shadow-ninja.html'){arena.innerHTML='<div style="text-align:center"><div class="big" id="player">🏃</div><p>Tap / press SPACE to score and dodge!</p><button id="jump">JUMP</button></div>';let p=document.getElementById('player');let action=()=>{p.style.transform='translateY(-35px)';setTimeout(()=>p.style.transform='translateY(0)',160);scoreBy();if(score>=20)finish('Fantastic run!')};document.getElementById('jump').onclick=action;document.onkeydown=e=>{if(e.code==='Space')action()};return}
+if(id==='space-shooter.html'||id==='asteroid-attack.html'){arena.innerHTML='<div style="text-align:center"><div class="big">🚀</div><p>Click to fire at incoming asteroids!</p><button id="fire">FIRE ✦</button></div>';document.getElementById('fire').onclick=()=>{scoreBy(1);if(score>=20)finish('Galaxy secured!')};return}
+if(id==='kingdom-builder.html'){arena.innerHTML='<div style="text-align:center"><div class="big">🏰</div><p>Build your kingdom with coins.</p><button id="house">Build house • 5 coins</button></div>';let coins=0;document.getElementById('house').onclick=()=>{coins+=5;scoreBy(5);document.getElementById('house').textContent='🏠 House built! Coins: '+coins;if(score>=25)finish('A thriving kingdom!')};return}
+if(id==='neon-drift.html'||id==='drift-masters.html'){arena.innerHTML='<div style="text-align:center"><div class="big">🏎️</div><p>Click LEFT or RIGHT to drift around the track.</p><button id="left">← LEFT</button> <button id="right">RIGHT →</button></div>';['left','right'].forEach(x=>document.getElementById(x).onclick=()=>{scoreBy();if(score>=20)finish('Perfect drift!')});return}
+if(id==='ocean-explorer.html'||id==='dungeon-escape.html'||id==='pixel-quest.html'||id==='zombie-survival.html'||id==='speed-soccer.html'){arena.innerHTML='<div style="text-align:center"><div class="big">🏃</div><p>Collect 10 glowing stars to complete your mission.</p><button id="collect">COLLECT ✦</button></div>';document.getElementById('collect').onclick=()=>{scoreBy();if(score>=10)finish('Mission complete!')};return}
+makeTarget();
+};
+</script>
+</body>
+</html>
