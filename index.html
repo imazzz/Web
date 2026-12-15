@@ -419,6 +419,7 @@
       <button class="random-btn" onclick="playRandom()">🎲 Random</button>
       <button class="btn" onclick="openSettings()">⚙️ Settings</button>
       <button class="nav-btn active" onclick="switchTab('games')">🎮 Games</button>
+      <button class="btn nav-btn" onclick="switchTab('proxy')">🌐 Proxy</button>
       <button class="btn nav-btn" onclick="switchTab('geforce')">☁️ Cloud Gaming</button>
     </div>
   </header>
@@ -530,7 +531,46 @@ function etaNavigate() {
     </button>
   </div>
 </section>
+<section id="browser-panel" style="
+  display:none;
+  max-width:1150px;
+  min-height:650px;
+  margin:30px auto;
+  padding:25px;
+  background:#171a27;
+  border:1px solid #2b2d42;
+  border-radius:18px;
+  color:white;
+">
 
+  <h1 style="font-size:30px;margin-bottom:10px;">
+    🌐 ZETA Browser
+  </h1>
+
+  <p style="color:#aab3c1;margin-bottom:22px;">
+    Explore the web from ZETA Gaming.
+  </p>
+
+  <div style="
+    min-height:520px;
+    background:#0d1019;
+    border:1px solid #34394d;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px;
+  ">
+    <div>
+      <h2>🌐 Browser</h2>
+      <p style="color:#aab3c1;margin-top:12px;">
+        Your browser area will appear here.
+      </p>
+    </div>
+  </div>
+
+</section>
   <section id="games-panel">
   <div id="recent-section">
     <div class="recent-header">
