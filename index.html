@@ -443,6 +443,29 @@ function etaNavigate() {
   openEtaPage(url);
 }
 
+
+function etaBrowserSearch(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("eta-browser-input");
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  let destination;
+
+  if (/^https?:\/\//i.test(value)) {
+    destination = value;
+  } else if (/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(value)) {
+    destination = "https://" + value;
+  } else {
+    destination = "https://www.google.com/search?q=" +
+      encodeURIComponent(value);
+  }
+
+  window.open(destination, "_blank", "noopener");
+}
+
 </script>
 
 
@@ -485,35 +508,74 @@ function etaNavigate() {
   max-width:1150px;
   min-height:520px;
   margin:30px auto;
-  padding:25px;
+  padding:35px 25px;
   background:#171a27;
   border:1px solid #2b2d42;
   border-radius:18px;
   color:white;
   text-align:center;
 ">
-  <h1 style="font-size:34px;margin-bottom:12px;">
+  <h1 style="font-size:38px;margin-bottom:12px;">
     🌐 ZETA Browser
   </h1>
 
-  <p style="color:#aab3c1;margin-bottom:30px;">
-    Explore the web with ZETA Gaming.
+  <p style="color:#aab3c1;margin-bottom:35px;">
+    Search the web and explore your favourite websites.
   </p>
 
-  <button onclick="window.open('https://proxypal.net/', '_blank')" style="
-    padding:20px 55px;
-    border:2px solid #00cfff;
-    border-radius:15px;
-    background:linear-gradient(135deg,#087cff,#00cfff);
-    color:white;
-    font-size:21px;
-    font-weight:900;
-    cursor:pointer;
-    box-shadow:0 0 12px #00cfff, 0 0 30px #008cff, 0 0 55px #006eff;
+  <form onsubmit="etaBrowserSearch(event)" style="
+    display:flex;
+    max-width:700px;
+    margin:0 auto 35px;
+    gap:10px;
   ">
-    ↗ OPEN BROWSER
-  </button>
+    <input
+      id="eta-browser-input"
+      type="text"
+      placeholder="Search Google or enter a website..."
+      required
+      style="
+        flex:1;
+        min-width:0;
+        padding:17px;
+        border:1px solid #414761;
+        border-radius:12px;
+        background:#24283a;
+        color:white;
+        font-size:16px;
+        outline:none;
+      "
+    >
+
+    <button type="submit" style="
+      padding:15px 25px;
+      border:0;
+      border-radius:12px;
+      background:#087cff;
+      color:white;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+    ">Search</button>
+  </form>
+
+  <h3 style="color:#aab3c1;margin-bottom:20px;">
+    Quick links
+  </h3>
+
+  <div style="
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+  ">
+    <button onclick="window.open('https://www.google.com','_blank')">🔎 Google</button>
+    <button onclick="window.open('https://www.wikipedia.org','_blank')">📚 Wikipedia</button>
+    <button onclick="window.open('https://www.youtube.com','_blank')">▶️ YouTube</button>
+    <button onclick="window.open('https://www.khanacademy.org','_blank')">🎓 Khan Academy</button>
+  </div>
 </section>
+
   <section id="games-panel">
   <div id="recent-section">
     <div class="recent-header">
