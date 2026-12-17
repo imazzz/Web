@@ -614,7 +614,19 @@ function etaBrowserSearch(event) {
   </div>
 
   <div class="filter-bar" id="filter-bar"></div>
-  <div class="grid" id="game-grid"></div>
+  <section id="simulador-carrera" style="display:none; padding:20px;">
+  <button onclick="document.getElementById('simulador-carrera').style.display='none'; document.getElementById('games-panel').style.display='block';">
+    ← Volver a juegos
+  </button>
+
+  <h1>⚽ Simulador de Carrera</h1>
+
+  <iframe
+    src="https://copero.com.ar/juegos/simulador-carrera"
+    style="width:100%; height:800px; border:none; border-radius:12px;"
+    allowfullscreen>
+  </iframe>
+</section>
 </section>
   <section id="launcher-panel" style="display:none; max-width:1150px; margin:30px auto;">
 
@@ -902,6 +914,7 @@ function loadGameStats() {
       { title: "Cookie Clicker", category: "Clicker", img: "cookieclicker.png", icon: "🍪", bg: "linear-gradient(135deg, #3f3f46, #7f1d1d)", desc: "Click to bake endless cookies, hire grandmas and build cosmic factories, and unlock crazy upgrades to dominate the cookie universe.", file: "cookie-clicker.html", external: false },
       { title: "Gangsta Bean 2", category: "Shooter", img: "gangstabean2.jpg", icon: "🫘", bg: "linear-gradient(135deg, #334155, #ef4444)", desc: "Aim and blast through waves of mutant junk food, summon upgraded veggie assists and level up new skills, and take down the resurrected Mr. Snicker in chaotic action.", file: "gangstabean2.html", external: false },
       { title: "City RT", category: "Builder", img: "cityrt.webp", icon: "🌆", bg: "linear-gradient(135deg, #334155, #ef4444)", desc: "Zone neighborhoods and build custom landmarks across different architectural styles, manage your city's budget and public services, and walk through your streets or build online with friends.", file: "https://cityrt.com/es/", external: true },
+      { title: "Copero", category: "Simulation", img: "copero.webp", icon: "⚽", bg: "linear-gradient(135deg, #1e293b, #ef4444)", desc: "Make your own football career online!", file: "https://copero.com.ar/juegos/simulador-carrera", external: true },
       
     ]; 
     const grid = document.getElementById('game-grid');
